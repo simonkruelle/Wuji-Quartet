@@ -140,7 +140,7 @@
   footer { margin-top: 26px; color: var(--ink2); font-size: 15px; line-height: 1.7; }
   .endkeys { margin-top: 72px; }
   .endkeys p { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: var(--ink2); }
-  .endkeys div { position: relative; display: flex; gap: 2px; background: #000; border-top: 6px solid #3a3b40; border-radius: 10px 10px 14px 14px; padding: 0 6px 10px; box-shadow: var(--shadow); touch-action: pan-y; user-select: none; }
+  .endkeys .row { position: relative; display: flex; gap: 2px; background: #000; border-top: 6px solid #3a3b40; border-radius: 10px 10px 14px 14px; padding: 0 6px 10px; box-shadow: var(--shadow); touch-action: pan-y; user-select: none; }
   .endkeys i { flex: 1; height: 132px; background: linear-gradient(#ffffff 55%, #ececec 100%); border-radius: 0 0 6px 6px; box-shadow: inset 0 -8px 0 #cfcfd2; cursor: pointer; }
   .endkeys i:hover { background: linear-gradient(#ffffff 20%, #d4d5d9 100%); }
   .endkeys i.down { box-shadow: inset 0 -3px 0 #cfcfd2; background: linear-gradient(#f2f2f2 20%, #c9cace 100%); }
@@ -196,6 +196,37 @@
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
   .grid2 > a.card { display: block; }
   @media (max-width: 640px) { .ack-main { grid-template-columns: 1fr; gap: 18px; } .ack-main picture { max-width: 220px; } }
+  .badges { display: flex; flex-direction: column; gap: 10px; margin: 0 0 26px; align-items: flex-start; }
+  .badges .award { margin: 0; }
+  .award .tile { width: 64px; height: 64px; border-radius: 10px; flex: none; display: grid; place-items: center; font-size: 34px; background: rgba(255, 255, 255, .12); }
+  a.award { color: #fff; text-decoration: none; transition: transform .2s, background .2s; }
+  a.award:hover, a.award:focus-visible { transform: translateY(-2px); background: rgba(255, 255, 255, .22); outline: none; }
+
+  /* buttons on the keyboard and in the SBTO toy */
+  .pill { font: inherit; font-weight: 600; font-size: 15px; padding: 9px 18px; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; transition: transform .15s; }
+  .pill.ghost { background: transparent; color: var(--ink); }
+  .pill:hover { transform: translateY(-2px); }
+  .pill:disabled { opacity: .45; cursor: default; transform: none; }
+  .endkeys .head { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 12px; }
+  .endkeys .head p { margin: 0; }
+  .kbdhint { display: none; }
+  .endkeys i { position: relative; }
+  @media (hover: hover) and (pointer: fine) {
+    .kbdhint { display: inline; }
+    .endkeys [data-k]::after { content: attr(data-k); position: absolute; left: 0; right: 0; text-align: center; font: 600 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; text-transform: uppercase; pointer-events: none; }
+    .endkeys i[data-k]::after { bottom: 16px; color: #9a9ca3; }
+    .endkeys b[data-k]::after { bottom: 10px; color: #8a8c92; }
+  }
+
+  /* SBTO in miniature */
+  .toy { margin: 20px 0 0; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); border-top: 6px solid var(--ink); padding: 20px 22px; }
+  .toy h3 { font-size: 21px; }
+  .toy p { margin: 4px 0 0; color: var(--ink2); font-size: 16px; max-width: 80ch; }
+  .toy canvas { display: block; width: 100%; height: 320px; margin: 16px 0 0; border-radius: 12px; background: var(--bg); touch-action: none; cursor: crosshair; }
+  .toy .ctrl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; }
+  .toy .readout { margin-left: auto; color: var(--ink); font-weight: 600; font-size: 15px; }
+  .toy .small { font-size: 14px; margin-top: 12px; }
+  @media (max-width: 640px) { .toy { padding: 16px 14px; } .toy canvas { height: 260px; } .toy .readout { margin-left: 0; width: 100%; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -216,9 +247,15 @@
 
   <header class="top">
     <div>
-      <div class="award">
-        <img src="media/leukerbad_robotics_carnival_26.jpg" alt="Leukerbad Robotics Carnival '26 logo">
-        <p><b>🏆 Category winner: Elderly and Rehabilitation · 🥉 3rd place overall</b><span>Leukerbad Robotics Carnival '26 · Hackathon, 14 to 16 Nov 2026</span></p>
+      <div class="badges">
+        <a class="award" href="https://luma.com/vj13ns00">
+          <img src="media/leukerbad_robotics_carnival_26.jpg" alt="Leukerbad Robotics Carnival '26 logo">
+          <p><b>🏆 Category winner: Elderly and Rehabilitation · 🥉 3rd place overall</b><span>Leukerbad Robotics Carnival '26 · Hackathon, 14 to 16 Nov 2026 ↗</span></p>
+        </a>
+        <a class="award" href="https://canal9.ch/de/tagesinfo-vom-16-11-2026/">
+          <span class="tile" aria-hidden="true">📺</span>
+          <p><b>Seen on Swiss TV: Canal 9</b><span>Simon in the Tagesinfo of 16 Nov 2026, in Swiss German ↗</span></p>
+        </a>
       </div>
       <h1>Two robot hands <em>play the piano</em>, and teach it to your fingers.</h1>
       <p class="lead">One human performance in, one robot motion out. SBTO finds every finger motion by search in simulation, then the real hands play it on a piano. Built in one weekend in the Swiss Alps by four people.</p>
@@ -289,7 +326,7 @@
     <div class="safe">
       <div><b>Gentle by design</b><span>Every finger motor runs under a current limit, and that caps how hard it can press. In our lessons we took it down to 0.3 A, a fifth of the 1.5 A ceiling.</span></div>
       <div><b>Checked before it moves</b><span>The software reads the limit back from the hand and refuses to start if it is higher than asked.</span></div>
-      <div><b>Out at any moment</b><span>Slide your hand out sideways whenever you like. Stop, always on screen, makes the hand go limp.</span></div>
+      <div><b>Out at any moment</b><span>Slide your hand out sideways whenever you like. While the hand moves, Stop sits in the top bar and makes the fingers go limp.</span></div>
       <div><b>At your pace</b><span>One phrase or the whole piece, at 50, 75 or 100 % speed, 1 to 10 rounds, only the fingers you practise.</span></div>
     </div>
     <p class="why">Why it matters: in a care home or after a stroke, a hand that guides yours through a song you know. <a href="#deck">Our pitch ↓</a><br>First lessons ran on the real hand on 16 Nov. Next: measure what a learner gains.</p>
@@ -340,6 +377,18 @@
     <li><b>Score each</b>One number: notes missed, notes early or late, wrong keys.</li>
     <li><b>Keep the 8 best</b>The guess moves to their average. Six rounds, then on to the next half second of music.</li>
   </ol>
+  <div class="toy" id="toy">
+    <h3>Try it: the search in miniature</h3>
+    <p>Two of the five numbers per note: when the key goes down, and how far the finger shifts sideways. Each round draws 48 tries around the guess, scores each on five slightly different pianos, keeps the 8 best and moves the guess to their average. The spread shrinks with them. Click or drag to move the key.</p>
+    <canvas aria-label="The search in miniature: tries around a guess, the best eight, and the guess moving toward the key"></canvas>
+    <div class="ctrl">
+      <button type="button" class="pill" data-act="one">One round</button>
+      <button type="button" class="pill" data-act="six">Six rounds</button>
+      <button type="button" class="pill ghost" data-act="reset">New guess</button>
+      <span class="readout" aria-live="polite"></span>
+    </div>
+    <p class="small">The rule is the one our search uses: 48 tries, the 8 best kept, the new spread 60 % from the kept tries and 40 % from the old one. In the real search a try is a simulated hand on a MuJoCo piano; here the score is just the distance to the key.</p>
+  </div>
   <ul class="facts">
     <li><b>Reuse:</b> a new tune takes the per-finger stroke settings the search found on Ode to Joy. No search, about 20 s.</li>
     <li><b>Out comes one plan:</b> 20 joint angles per hand, 1,000 times a second. The hand plays it without feedback.</li>
@@ -395,7 +444,7 @@
   <div class="grid shots">
     <figure><img src="studio/library.png" alt="The studio's library: pieces on the left, the selected piece with its notes and its plans on the right" loading="lazy"><figcaption><b>Library</b><span>Our pieces, 14 Christmas songs, 153 recorded piano performances, and your own MIDI files.</span></figcaption></figure>
     <figure><img src="studio/retarget.png" alt="Retarget: piece, hand, how detailed the search is, and the time it will take" loading="lazy"><figcaption><b>Retarget</b><span>The search, for one hand or both, with the time it will take before you start.</span></figcaption></figure>
-    <figure><img src="studio/play.png" alt="Play: two hands, notes falling onto the keyboard in step with the hands" loading="lazy"><figcaption><b>Play and Teach</b><span>Notes fall onto the keyboard in step with the hands. Stop is always in the top bar.</span></figcaption></figure>
+    <figure><img src="studio/play.png" alt="Play: two hands, notes falling onto the keyboard in step with the hands" loading="lazy"><figcaption><b>Play and Teach</b><span>Notes fall onto the keyboard in step with the hands. While a hand moves, Stop sits in the top bar.</span></figcaption></figure>
     <figure><img src="studio/view3d.png" alt="The studio's 3D view: the recorded pianist's hands, faint, and the simulated robot hand on one keyboard" loading="lazy"><figcaption><b>3D view</b><span>The recorded pianist, faint, and the robot plan made from it, on one keyboard and one clock.</span></figcaption></figure>
   </div>
   <a class="morelink lift" href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/STUDIO.md"><b>Studio guide ↗</b><span>Every page of the browser app, in docs/STUDIO.md</span></a>
@@ -445,6 +494,7 @@
     <img src="photos/snow.jpg" alt="Leukerbad in fresh snow, clouds on the rock walls" loading="lazy">
     <img src="photos/leukerbad.jpg" alt="Leukerbad: the village under the rock walls, larches in autumn colours" loading="lazy">
   </div>
+  <p class="sub" style="margin: 14px 0 0">More of Simon's photography: <a href="https://www.instagram.com/simonkruelle/">Instagram @simonkruelle ↗</a></p>
 
   <h2 id="team">Team</h2>
   <p class="sub">Four players, one quartet, and the people who made it possible.</p>
@@ -504,8 +554,8 @@
   </ul>
 
   <div class="endkeys" id="endkeys" hidden>
-    <p>♪ These keys play too.</p>
-    <div></div>
+    <div class="head"><p>♪ These keys play too<span class="kbdhint">, and so does your keyboard: A to ; for the white keys, W E T Y U O P for the black ones</span>.</p><button type="button" class="pill" id="letplay">▶ Let it play: Ode to Joy</button></div>
+    <div class="row"></div>
   </div>
 
   <footer>
@@ -571,10 +621,17 @@
   // the keyboard at the end of the page: two octaves on a phone, four on a wide screen
   var end = document.getElementById("endkeys");
   if (end) {
-    var row = end.querySelector("div"), octaves = window.innerWidth < 760 ? 2 : 4;
+    var row = end.querySelector(".row"), octaves = window.innerWidth < 760 ? 2 : 4;
     var n = octaves * 7, base = octaves === 2 ? 130.81 : 65.41, step = [0, 2, 4, 5, 7, 9, 11];
+    var byS = {}, c4 = octaves === 2 ? 12 : 24, timers = [];
+    function play(semi, ms) {
+      tone(base * Math.pow(2, semi / 12));
+      var k = byS[semi];
+      if (k) { k.classList.add("down"); setTimeout(function () { k.classList.remove("down"); }, ms); }
+    }
     function key(tag, semitone) {
       var k = document.createElement(tag), mouse = false;
+      byS[semitone] = k;
       function hit() { tone(base * Math.pow(2, semitone / 12)); k.classList.add("down"); setTimeout(function () { k.classList.remove("down"); }, 160); }
       k.addEventListener("pointerdown", function (e) { mouse = e.pointerType === "mouse"; if (mouse) hit(); });
       k.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && e.buttons === 1) hit(); });
@@ -588,6 +645,34 @@
       b.style.width = (w * 0.58) + "%"; b.style.left = "calc(6px + (100% - 12px) * " + ((j + 1) / n) + " - " + (w * 0.29) + "%)";
       row.appendChild(b);
     }
+    // your computer keyboard: A S D F ... from middle C
+    var kmap = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12, o: 13, l: 14, p: 15, ";": 16 };
+    Object.keys(kmap).forEach(function (ch) { var el = byS[c4 + kmap[ch]]; if (el) el.dataset.k = ch; });
+    document.addEventListener("keydown", function (e) {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target && e.target.tagName;
+      if (t === "INPUT" || t === "TEXTAREA" || t === "VIDEO" || (e.target && e.target.isContentEditable)) return;
+      var v = kmap[(e.key || "").toLowerCase()];
+      if (v === undefined) return;
+      play(c4 + v, 180);
+    });
+    // the page plays Ode to Joy by itself: melody right, a simple bass left
+    var C = 0, D = 2, E = 4, F = 5, G = 7, g = -5, BEAT = 450;
+    var tune = [[E,1],[E,1],[F,1],[G,1], [G,1],[F,1],[E,1],[D,1], [C,1],[C,1],[D,1],[E,1], [E,1.5],[D,.5],[D,2],
+                [E,1],[E,1],[F,1],[G,1], [G,1],[F,1],[E,1],[D,1], [C,1],[C,1],[D,1],[E,1], [D,1.5],[C,.5],[C,2],
+                [D,1],[D,1],[E,1],[C,1], [D,1],[E,.5],[F,.5],[E,1],[C,1], [D,1],[E,.5],[F,.5],[E,1],[D,1], [C,1],[D,1],[g,2],
+                [E,1],[E,1],[F,1],[G,1], [G,1],[F,1],[E,1],[D,1], [C,1],[C,1],[D,1],[E,1], [D,1.5],[C,.5],[C,2]];
+    var bass = "CCGGCCGG CCGGCCGC GCGCGGCG CCGGCCGC".replace(/ /g, "");
+    var btn = document.getElementById("letplay");
+    function stopTune() { timers.forEach(clearTimeout); timers = []; btn.textContent = "▶ Let it play: Ode to Joy"; }
+    btn.addEventListener("click", function () {
+      if (timers.length) { stopTune(); return; }
+      btn.textContent = "■ Stop";
+      var at = 0;
+      tune.forEach(function (n) { (function (semi, len, when) { timers.push(setTimeout(function () { play(c4 + semi, len * BEAT * 0.85); }, when)); })(n[0], n[1], at); at += n[1] * BEAT; });
+      for (var h = 0; h < bass.length; h++) (function (semi, when) { timers.push(setTimeout(function () { play(c4 + semi, BEAT * 1.7); }, when)); })(bass[h] === "C" ? -12 : -17, h * 2 * BEAT);
+      timers.push(setTimeout(stopTune, at + 300));
+    });
     end.hidden = false;
   }
   document.querySelectorAll(".keys [data-f]").forEach(function (k) {
@@ -597,6 +682,141 @@
       setTimeout(function () { k.classList.remove("down"); }, 160);
     });
   });
+})();
+
+// SBTO in miniature: the same update rule as scripts/sbto_piano.py, on a toy score
+(function () {
+  var box = document.getElementById("toy");
+  if (!box) return;
+  var cv = box.querySelector("canvas"), g = cv.getContext("2d"), out = box.querySelector(".readout");
+  var buttons = box.querySelectorAll("button");
+  var XR = [0, 1000], YR = [0, 120], KEY = 23.5;                  // ms, mm; a white key is 23.5 mm wide
+  var T = { x: 640, y: 66 };
+  var PIANOS = [[0, 0], [14, 1.5], [-12, -1.8], [9, -2], [-15, 1.2]];   // five slightly different pianos
+  var SD0 = [150, 24], N = 48, K = 8;
+  var mu, sd, round, tries, elites, prev, stage, anim, busy = false, timers = [];
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = 0, H = 0, PL = 52, PR = 14, PT = 14, PB = 40;
+
+  function randn() { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function score(p) {
+    var c = 0;
+    PIANOS.forEach(function (o) { var dx = (p[0] - T.x - o[0]) / 40, dy = (p[1] - T.y - o[1]) / 6; c += dx * dx + dy * dy; });
+    return c / PIANOS.length;
+  }
+  function clampT() { T.x = Math.min(Math.max(T.x, 80), 920); T.y = Math.min(Math.max(T.y, 14), 106); }
+  function reset() {
+    timers.forEach(clearTimeout); timers = []; busy = false; setBusy(false);
+    var far = T.x > 500 ? 120 + Math.random() * 160 : 720 + Math.random() * 160;
+    mu = [far, T.y > 60 ? 14 + Math.random() * 18 : 88 + Math.random() * 18];
+    sd = SD0.slice(); round = 0; tries = []; elites = []; prev = null; stage = 0; anim = null;
+    draw(); say();
+  }
+  function say() {
+    var dt = Math.round(Math.abs(mu[0] - T.x)), dy = Math.abs(mu[1] - T.y).toFixed(1);
+    out.textContent = round === 0 ? "First guess: " + dt + " ms and " + dy + " mm off" : "Round " + round + ": " + dt + " ms and " + dy + " mm off";
+  }
+  function setBusy(b) { buttons.forEach(function (x) { if (x.dataset.act !== "reset") x.disabled = b; }); }
+
+  function oneRound(next) {
+    tries = [];
+    for (var i = 0; i < N; i++) { var p = [mu[0] + sd[0] * randn(), mu[1] + sd[1] * randn()]; p.c = score(p); tries.push(p); }
+    tries.sort(function (a, b) { return a.c - b.c; });
+    elites = tries.slice(0, K);
+    var m = [0, 0], v = [0, 0];
+    elites.forEach(function (p) { m[0] += p[0] / K; m[1] += p[1] / K; });
+    elites.forEach(function (p) { v[0] += (p[0] - m[0]) * (p[0] - m[0]) / K; v[1] += (p[1] - m[1]) * (p[1] - m[1]) / K; });
+    var nsd = [Math.max(0.6 * Math.sqrt(v[0]) + 0.4 * sd[0], 0.15 * SD0[0]), Math.max(0.6 * Math.sqrt(v[1]) + 0.4 * sd[1], 0.15 * SD0[1])];
+    prev = { mu: mu.slice(), sd: sd.slice() }; round++;
+    function finish() { mu = m; sd = nsd; stage = 3; anim = null; draw(); say(); if (next) next(); }
+    if (still) { stage = 2; finish(); return; }
+    stage = 1; draw();
+    timers.push(setTimeout(function () { stage = 2; draw(); }, 380));
+    timers.push(setTimeout(function () {
+      var t0 = Date.now();
+      (function step() {
+        var f = Math.min(1, (Date.now() - t0) / 420), e = f * f * (3 - 2 * f);
+        anim = { mu: [prev.mu[0] + (m[0] - prev.mu[0]) * e, prev.mu[1] + (m[1] - prev.mu[1]) * e],
+                 sd: [prev.sd[0] + (nsd[0] - prev.sd[0]) * e, prev.sd[1] + (nsd[1] - prev.sd[1]) * e] };
+        draw();
+        if (f < 1) timers.push(setTimeout(step, 16)); else finish();
+      })();
+    }, 760));
+  }
+
+  function col(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888"; }
+  function sx(x) { return PL + (x - XR[0]) / (XR[1] - XR[0]) * (W - PL - PR); }
+  function sy(y) { return H - PB - (y - YR[0]) / (YR[1] - YR[0]) * (H - PT - PB); }
+  function draw() {
+    var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    if (Math.round(r.width * dpr) !== cv.width || Math.round(r.height * dpr) !== cv.height) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+    W = r.width; H = r.height; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    var ink = col("--ink"), ink2 = col("--ink2"), rule = col("--rule"), card = col("--card");
+    g.font = "600 12px -apple-system, BlinkMacSystemFont, Segoe UI, Inter, Helvetica, Arial, sans-serif";
+    // the keys: bands across the whole time axis, the right one shaded
+    for (var y = T.y - KEY / 2 - 5 * KEY; y < YR[1] + KEY; y += KEY) {
+      var y0 = Math.max(y, YR[0]), y1 = Math.min(y + KEY, YR[1]);
+      if (y1 <= y0) continue;
+      var right = Math.abs(y + KEY / 2 - T.y) < 1;
+      g.fillStyle = right ? card : "transparent"; g.fillRect(sx(XR[0]), sy(y1), sx(XR[1]) - sx(XR[0]), sy(y0) - sy(y1));
+      g.strokeStyle = rule; g.lineWidth = 1; g.beginPath(); g.moveTo(sx(XR[0]), sy(y0)); g.lineTo(sx(XR[1]), sy(y0)); g.stroke();
+    }
+    // the right moment
+    g.setLineDash([4, 4]); g.strokeStyle = ink2; g.beginPath(); g.moveTo(sx(T.x), sy(YR[1])); g.lineTo(sx(T.x), sy(YR[0])); g.stroke(); g.setLineDash([]);
+    // axes
+    g.fillStyle = ink2; g.textAlign = "center"; g.fillText("when the key goes down →", (sx(XR[0]) + sx(XR[1])) / 2, H - 12);
+    g.save(); g.translate(16, (sy(YR[0]) + sy(YR[1])) / 2); g.rotate(-Math.PI / 2); g.fillText("sideways, across the keys →", 0, 0); g.restore();
+    // five pianos: where the key is on each
+    g.strokeStyle = ink; g.lineWidth = 1.5;
+    PIANOS.forEach(function (o) { var x = sx(T.x + o[0]), yy = sy(T.y + o[1]); g.beginPath(); g.moveTo(x - 5, yy); g.lineTo(x + 5, yy); g.moveTo(x, yy - 5); g.lineTo(x, yy + 5); g.stroke(); });
+    g.fillStyle = ink; g.textAlign = "left"; g.fillText("the key, on five pianos", Math.min(sx(T.x) + 12, W - 150), sy(T.y + KEY / 2) - 6 < PT + 10 ? sy(T.y - KEY / 2) + 16 : sy(T.y + KEY / 2) - 6);
+    var m = anim ? anim.mu : mu, s = anim ? anim.sd : sd;
+    // the spread: two standard deviations
+    g.setLineDash([5, 4]); g.strokeStyle = ink2; g.lineWidth = 1.2; g.beginPath();
+    g.ellipse(sx(m[0]), sy(m[1]), Math.abs(sx(m[0] + 2 * s[0]) - sx(m[0])), Math.abs(sy(m[1] + 2 * s[1]) - sy(m[1])), 0, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]);
+    // the tries and the kept eight
+    if (stage >= 1 && stage < 3 || (stage === 3 && tries.length)) {
+      g.strokeStyle = ink2; g.lineWidth = 1; g.globalAlpha = stage === 3 ? 0.25 : 0.7;
+      tries.forEach(function (p) { g.beginPath(); g.arc(sx(p[0]), sy(p[1]), 3.2, 0, 2 * Math.PI); g.stroke(); });
+      g.globalAlpha = 1;
+      if (stage >= 2) { g.fillStyle = ink; g.globalAlpha = stage === 3 ? 0.4 : 1; elites.forEach(function (p) { g.beginPath(); g.arc(sx(p[0]), sy(p[1]), 4.6, 0, 2 * Math.PI); g.fill(); }); g.globalAlpha = 1; }
+    }
+    // where the guess came from
+    if (prev && stage >= 2) {
+      g.strokeStyle = ink2; g.lineWidth = 1.5; g.beginPath(); g.moveTo(sx(prev.mu[0]), sy(prev.mu[1])); g.lineTo(sx(m[0]), sy(m[1])); g.stroke();
+      g.setLineDash([3, 3]); g.beginPath(); g.arc(sx(prev.mu[0]), sy(prev.mu[1]), 7, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]);
+    }
+    // the guess
+    g.strokeStyle = ink; g.lineWidth = 2.6; g.beginPath(); g.arc(sx(m[0]), sy(m[1]), 9, 0, 2 * Math.PI); g.stroke();
+    g.lineWidth = 1.6; g.beginPath(); g.moveTo(sx(m[0]) - 4, sy(m[1])); g.lineTo(sx(m[0]) + 4, sy(m[1])); g.moveTo(sx(m[0]), sy(m[1]) - 4); g.lineTo(sx(m[0]), sy(m[1]) + 4); g.stroke();
+    var near = Math.abs(sx(m[0]) - sx(T.x)) < 70 && Math.abs(sy(m[1]) - sy(T.y)) < 40;
+    g.fillStyle = ink; g.textAlign = near ? "center" : "left";
+    g.fillText("guess", near ? sx(m[0]) : sx(m[0]) + 13, near ? sy(m[1]) + 26 : sy(m[1]) + 4);
+  }
+
+  box.addEventListener("click", function (e) {
+    var act = e.target && e.target.dataset && e.target.dataset.act;
+    if (!act) return;
+    if (act === "reset") { reset(); return; }
+    if (busy) return;
+    busy = true; setBusy(true);
+    var left = act === "six" ? 6 : 1;
+    (function go() { left--; oneRound(left > 0 ? function () { timers.push(setTimeout(go, still ? 0 : 250)); } : function () { busy = false; setBusy(false); }); })();
+  });
+  var dragging = false;
+  function moveTo(e) {
+    var r = cv.getBoundingClientRect();
+    T.x = XR[0] + (e.clientX - r.left - PL) / (W - PL - PR) * (XR[1] - XR[0]);
+    T.y = YR[0] + (H - PB - (e.clientY - r.top)) / (H - PT - PB) * (YR[1] - YR[0]);
+    clampT(); draw(); say();
+  }
+  cv.addEventListener("pointerdown", function (e) { dragging = true; cv.setPointerCapture(e.pointerId); moveTo(e); });
+  cv.addEventListener("pointermove", function (e) { if (dragging) moveTo(e); });
+  cv.addEventListener("pointerup", function () { dragging = false; });
+  cv.addEventListener("pointercancel", function () { dragging = false; });
+  if (window.ResizeObserver) new ResizeObserver(function () { draw(); }).observe(cv); else window.addEventListener("resize", draw);
+  if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", draw); }
+  reset();
 })();
 </script>
 </body>

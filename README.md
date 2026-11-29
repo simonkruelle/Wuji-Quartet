@@ -2,7 +2,9 @@
 
 <img src="docs/banner.png" width="880" alt="Wuji Quartet: a 20-joint robot hand learns the piano">
 
-<a href="https://claude.ai/artifact/BqkWh4L3P11TKhmxW5NCEM"><img src="docs/award.png" width="880" alt="Leukerbad Robotics Carnival '26 hackathon: category winner in Elderly and Rehabilitation, and 3rd place overall"></a>
+<a href="https://luma.com/vj13ns00"><img src="docs/award.png" width="880" alt="Leukerbad Robotics Carnival '26 hackathon: category winner in Elderly and Rehabilitation, and 3rd place overall"></a>
+
+📺 **Seen on Swiss TV:** [Canal 9, Tagesinfo of 16 Nov 2026](https://canal9.ch/de/tagesinfo-vom-16-11-2026/) (Swiss German)
 
 <br><br>
 
@@ -155,7 +157,7 @@ In the studio: Play › Teach.
 | 3D view | every plan in simulation; for K.265 the recorded pianist's hands on the same keyboard |
 | Retarget | the search, one hand or both, with a time estimate |
 | Hands | both real hands: connected, firmware, first motion, where each hand has to sit for which song |
-| Play | one hand · two hands · Teach. Stop is always in the top bar |
+| Play | one hand · two hands · Teach. While a hand moves, Stop sits in the top bar |
 | Camera | the hand follows your hand in front of a webcam (Sebas's tracking); not yet run on the real hand from the studio |
 | Settings | which hand, the robot computer, defaults |
 
