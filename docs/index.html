@@ -414,26 +414,60 @@
   <footer>
     Wuji Quartet: Simon, Henry, Sima, Sebas · Leukerbad Robotics Carnival '26.<br>
     Search method: SBTO, developed at the <a href="https://www.ce.cit.tum.de/en/aipd/">ATARI Lab</a>, TU Munich. Recorded pianist: the <a href="https://huggingface.co/datasets/rcwang/for_elise">FürElise dataset</a> (CC BY-NC 4.0).<br>
+    Piano sound on the keys: the <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a> by Alexander Holm (CC BY 3.0), notes cut to 3 s.<br>
     Code and results: <a href="https://github.com/simonkruelle/Wuji-Quartet">github.com/simonkruelle/Wuji-Quartet</a>
   </footer>
 
 </main>
 <script>
 (function () {
-  var ctx;
+  var ctx, master;
+  // Recorded grand piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0), one note every three semitones, C2 to C6
+  var names = ["C", "Ds", "Fs", "A"], notes = [], buf = {}, loading = false;
+  for (var o = 2; o <= 6; o++) for (var q = 0; q < 4; q++) if (o < 6 || q === 0) notes.push([names[q] + o, 12 * (o + 1) + 3 * q]);
+  function load() {
+    if (loading) return;
+    loading = true;
+    var Dec = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!Dec || !window.fetch) return;
+    var dec = new Dec(1, 1, 44100);
+    notes.forEach(function (n) {
+      fetch("media/piano/" + n[0] + ".mp3").then(function (r) { return r.arrayBuffer(); }).then(function (a) {
+        var p = dec.decodeAudioData(a, function (b) { buf[n[1]] = b; }, function () {});
+        if (p && p.catch) p.catch(function () {});
+      }).catch(function () {});
+    });
+  }
+  if (document.readyState === "complete") load(); else window.addEventListener("load", load);
   function tone(f) {
     try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        master = ctx.createDynamicsCompressor();
+        master.connect(ctx.destination);
+      }
       if (ctx.state === "suspended") ctx.resume();
-      var t = ctx.currentTime, out = ctx.createGain();
+      load();
+      var m = Math.round(69 + 12 * Math.log(f / 440) / Math.LN2), best = null, t = ctx.currentTime, out = ctx.createGain();
+      for (var k in buf) if (Math.abs(k - m) <= 2 && (best === null || Math.abs(k - m) < Math.abs(best - m))) best = +k;
+      out.connect(master);
+      if (best !== null) {
+        var src = ctx.createBufferSource();
+        src.buffer = buf[best];
+        src.playbackRate.value = Math.pow(2, (m - best) / 12);
+        out.gain.value = 0.8;
+        src.connect(out);
+        src.start(t);
+        return;
+      }
+      // until the recordings have loaded: a soft plain tone
       out.gain.setValueAtTime(0.0001, t);
-      out.gain.exponentialRampToValueAtTime(0.2, t + 0.012);
-      out.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
-      out.connect(ctx.destination);
-      [[1, "triangle", 1], [2, "sine", 0.3], [3, "sine", 0.1]].forEach(function (h) {
-        var o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = h[1]; o.frequency.value = f * h[0]; g.gain.value = h[2];
-        o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.35);
+      out.gain.exponentialRampToValueAtTime(0.16, t + 0.01);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+      [[1, 1], [2, 0.25]].forEach(function (h) {
+        var osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = f * h[0]; g.gain.value = h[1];
+        osc.connect(g); g.connect(out); osc.start(t); osc.stop(t + 1.25);
       });
     } catch (e) {}
   }
@@ -441,7 +475,7 @@
   var end = document.getElementById("endkeys");
   if (end) {
     var row = end.querySelector("div"), octaves = window.innerWidth < 760 ? 2 : 4;
-    var n = octaves * 7, base = octaves === 2 ? 261.63 : 130.81, step = [0, 2, 4, 5, 7, 9, 11];
+    var n = octaves * 7, base = octaves === 2 ? 130.81 : 65.41, step = [0, 2, 4, 5, 7, 9, 11];
     function key(tag, semitone) {
       var k = document.createElement(tag), mouse = false;
       function hit() { tone(base * Math.pow(2, semitone / 12)); k.classList.add("down"); setTimeout(function () { k.classList.remove("down"); }, 160); }
