@@ -123,7 +123,9 @@
   .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; }
   .member { background: var(--card); border-radius: 18px; padding: 24px 18px 20px; text-align: center; box-shadow: var(--shadow); transition: transform .2s; }
   .member:hover { transform: translateY(-4px) rotate(-.6deg); }
-  .member img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 14px; border: 4px solid var(--ink); padding: 3px; background: var(--card); }
+  .member .face { display: block; width: 132px; margin: 0 auto 14px; border-radius: 50%; transition: transform .2s; }
+  .member .face:hover, .member .face:focus-visible { transform: scale(1.06); outline: none; }
+  .member img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; display: block; margin: 0; border: 4px solid var(--ink); padding: 3px; background: var(--card); }
   .member p { margin: 4px 0 10px; color: var(--ink2); font-size: 15px; line-height: 1.4; }
   .member .links { font-size: 15px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
   .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: stretch; }
@@ -182,7 +184,8 @@
   /* Acknowledgements */
   .ack .card { border-top: 6px solid var(--ink); }
   .ack-main { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: center; margin: 0 0 16px; padding: 26px 28px; }
-  .ack-main > a { display: block; }
+  .ack-main > a { display: block; border-radius: 12px; transition: transform .2s, opacity .2s; }
+  .ack-main > a:hover, .ack-main > a:focus-visible { transform: scale(1.04); opacity: .8; outline: none; }
   .ack-main img { display: block; width: 100%; height: auto; }
   .ack-main p { font-size: 17px; line-height: 1.5; max-width: 60ch; }
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
@@ -438,36 +441,36 @@
   </div>
 
   <h2 id="team">Team</h2>
-  <p class="sub">Four players, one quartet.</p>
+  <p class="sub">Four players, one quartet, and the people who made it possible.</p>
   <figure class="teamphoto"><img src="photos/team.jpg" alt="The four of us in Leukerbad, the rock walls and autumn larches behind"></figure>
   <div class="team">
     <div class="member">
-      <img src="team/simon.jpg" alt="Simon">
+      <a class="face" href="https://www.linkedin.com/in/simon-kr%C3%BClle-331a1a272/"><img src="team/simon.jpg" alt="Simon Kruelle on LinkedIn"></a>
       <h3>Simon Kruelle</h3>
       <p>Idea, simulation and optimisation, studio</p>
       <div class="links"><a href="https://www.linkedin.com/in/simon-kr%C3%BClle-331a1a272/">LinkedIn</a><a href="https://github.com/simonkruelle">GitHub</a></div>
     </div>
     <div class="member">
-      <img src="team/henry.jpg" alt="Henry">
+      <a class="face" href="https://www.linkedin.com/in/henry-hehl/"><img src="team/henry.jpg" alt="Henry Hehl on LinkedIn"></a>
       <h3>Henry Hehl</h3>
       <p>Team management, robot arms, pitch deck</p>
       <div class="links"><a href="https://www.linkedin.com/in/henry-hehl/">LinkedIn</a><a href="https://github.com/henryhehl">GitHub</a></div>
     </div>
     <div class="member">
-      <img src="team/sima.jpg" alt="Sima">
+      <a class="face" href="https://www.linkedin.com/in/sima-smadi/"><img src="team/sima.jpg" alt="Sima Smadi on LinkedIn"></a>
       <h3>Sima Smadi</h3>
       <p>Team management, pitch deck strategy, presentation</p>
       <div class="links"><a href="https://www.linkedin.com/in/sima-smadi/">LinkedIn</a><a href="https://github.com/simasmadi">GitHub</a></div>
     </div>
     <div class="member">
-      <img src="team/sebas.jpg" alt="Sebas">
+      <a class="face" href="https://www.linkedin.com/in/sebastian-serna/"><img src="team/sebas.jpg" alt="Sebastian Serna on LinkedIn"></a>
       <h3>Sebastian Serna</h3>
       <p>RobCo robot arms, sim-to-real, webcam tracking</p>
       <div class="links"><a href="https://www.linkedin.com/in/sebastian-serna/">LinkedIn</a><a href="https://github.com/sebastianserna30">GitHub</a></div>
     </div>
   </div>
 
-  <h2 id="thanks">Acknowledgements</h2>
+  <h3 id="thanks" class="part">Acknowledgements</h3>
   <p class="sub">This project stands on other people's hardware and help. Thank you.</p>
   <div class="ack">
     <div class="card ack-main">

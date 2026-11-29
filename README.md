@@ -300,7 +300,7 @@ Not built yet.
 | **Sima** · [@simasmadi](https://github.com/simasmadi) · [LinkedIn](https://www.linkedin.com/in/sima-smadi/) | team management, pitch deck strategy, presentation |
 | **Sebas** · [@sebastianserna30](https://github.com/sebastianserna30) · [LinkedIn](https://www.linkedin.com/in/sebastian-serna/) | RobCo robot arms, sim-to-real, webcam tracking |
 
-## Acknowledgements
+### Acknowledgements
 
 <p align="center"><a href="https://www.eiii-ch.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logos/eiii_white.png"><img src="docs/logos/eiii_black.png" width="260" alt="Edelweiss Innovation & Intelligence Institute (EIII)"></picture></a></p>
 
