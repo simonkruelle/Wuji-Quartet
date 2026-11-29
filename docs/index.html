@@ -87,16 +87,21 @@
   h2::before { content: ""; position: absolute; left: 0; top: 0; width: 64px; height: 7px; border-radius: 4px; background: var(--ink); }
   h3 { font-size: 19px; margin: 0 0 4px; }
   h3.part { font-size: 24px; margin: 48px 0 6px; }
-  .sub { color: var(--ink2); margin: 0 0 20px; max-width: 64ch; }
+  .sub { color: var(--ink2); margin: 0 0 20px; font-size: 18px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
   .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
   figure { margin: 0; background: var(--card); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
   video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-  .armclip { display: grid; grid-template-columns: minmax(0, 300px) 1fr; align-items: center; margin: 0 0 20px; max-width: 800px; border-left: 0; }
+  .armclip { display: grid; grid-template-columns: minmax(0, 340px) 1fr; align-items: center; margin: 0 0 20px; border-left: 0; }
   .armclip video { aspect-ratio: 9 / 16; }
-  .armclip figcaption { padding: 22px 28px; }
+  .armclip figcaption { padding: 26px 34px; }
   .armclip figcaption b { font-size: 21px; margin-bottom: 6px; }
-  .armclip figcaption span { font-size: 16px; max-width: 48ch; }
+  .armclip figcaption span { font-size: 17px; }
+  .nownext { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+  .nownext div { background: var(--chip); border-radius: 14px; padding: 14px 16px; }
+  .armclip .nownext b { font-size: 16px; margin: 0 0 4px; }
+  .armclip .nownext span { font-size: 15px; line-height: 1.45; }
+  @media (max-width: 900px) { .nownext { grid-template-columns: 1fr; } }
   .armclip figcaption span + span { margin-top: 10px; }
   .tag { display: inline-block; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 700; letter-spacing: .02em; border-radius: 999px; padding: 3px 11px; margin-bottom: 10px; }
   @media (max-width: 640px) { .armclip { grid-template-columns: 1fr; } .armclip video { max-height: 70vh; } .armclip figcaption { padding: 14px 18px 16px; } }
@@ -116,7 +121,7 @@
   ol.steps b { color: var(--ink); display: block; font-size: 16px; }
   .wide { background: #fff; border-radius: 18px; padding: 14px; margin: 0 0 16px; box-shadow: var(--shadow); }
   .wide img { display: block; width: 100%; height: auto; border-radius: 8px; }
-  ul.facts { margin: 18px 0 0; padding-left: 20px; color: var(--ink2); max-width: 78ch; }
+  ul.facts { margin: 18px 0 0; padding-left: 20px; color: var(--ink2); }
   ul.facts b { color: var(--ink); }
   .photos { columns: 3 280px; column-gap: 14px; }
   .photos img { width: 100%; height: auto; border-radius: 16px; display: block; margin: 0 0 14px; break-inside: avoid; box-shadow: var(--shadow); transition: transform .2s; }
@@ -159,7 +164,7 @@
   .feature h2 { margin-top: 0; }
   .feature h2::before { background: #fff; }
   .feature .kicker { margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
-  .feature .lead2 { font-size: clamp(18px, 2vw, 21px); line-height: 1.45; color: rgba(255, 255, 255, .86); max-width: 58ch; margin: 0 0 24px; }
+  .feature .lead2 { font-size: clamp(18px, 2vw, 21px); line-height: 1.45; color: rgba(255, 255, 255, .86); margin: 0 0 24px; }
   .lessons { display: grid; grid-template-columns: 1fr 3.21fr; gap: 16px; align-items: start; }
   .lessons figure { background: rgba(255, 255, 255, .06); box-shadow: none; }
   .lessons .tall video { aspect-ratio: 464 / 832; }
@@ -170,7 +175,7 @@
   .safe div { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; padding: 16px 18px; }
   .safe b { display: block; font-size: 16px; margin-bottom: 4px; }
   .safe span { display: block; color: rgba(255, 255, 255, .72); font-size: 15px; line-height: 1.45; }
-  .feature .why { margin: 20px 0 0; color: rgba(255, 255, 255, .72); font-size: 15px; max-width: 80ch; }
+  .feature .why { margin: 20px 0 0; color: rgba(255, 255, 255, .72); font-size: 15px; }
   .feature .why a { color: #fff; font-weight: 600; }
   @media (max-width: 700px) { .feature { padding: 24px 16px 20px; border-radius: 22px; } .lessons { grid-template-columns: 1fr; } .lessons .tall video { max-height: 72vh; } }
 
@@ -198,7 +203,7 @@
   .ack-main { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: center; margin: 0 0 16px; padding: 26px 28px; }
   .ack-main picture { display: block; }
   .ack-main img { display: block; width: 100%; height: auto; }
-  .ack-main p { font-size: 17px; line-height: 1.5; max-width: 60ch; }
+  .ack-main p { font-size: 17px; line-height: 1.5; }
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
   .grid2 > a.card { display: block; }
   @media (max-width: 640px) { .ack-main { grid-template-columns: 1fr; gap: 18px; } .ack-main picture { max-width: 220px; } }
@@ -451,10 +456,13 @@
     <figure><img src="setup.png" alt="Mount: flange 6 cm above the white keys, 12 cm in front of the keys, level"><figcaption><b>Where the hand sits</b><span>Level, 6 cm above the white keys. The wrist does not move.</span></figcaption></figure>
   </div>
   <h3 id="wrist" class="part">Next: the arm moves the wrist</h3>
-  <p class="sub">The search does not care which joints it moves. For the pieces above the wrists stayed in place, so each hand reaches five neighbouring keys. Add the joints of the arm the hand is mounted on, and the wrist becomes part of the same search: the whole keyboard instead of five keys per hand. In the lab's version, SBTO already plans a robot arm and a hand together.</p>
   <figure class="armclip" id="arm">
     <video controls playsinline preload="metadata" poster="media/real_arm_stille_nacht.jpg" src="media/real_arm_stille_nacht.mp4"></video>
-    <figcaption><span class="tag">Real robot arm</span><b>First test on a real arm: Stille Nacht</b><span>One hand on a RobCo robot arm plays Silent Night, and the arm moves the hand along the keyboard.</span><span>A first test at the end of the weekend: one hand, slow on purpose. It shows where this goes next.</span></figcaption>
+    <figcaption><span class="tag">Real robot arm</span><b>First test on a real arm: Stille Nacht</b><span>One hand on a RobCo robot arm plays Silent Night, and the arm moves the hand along the keyboard. A first test at the end of the weekend: one hand, slow on purpose. It shows where this goes next.</span>
+      <div class="nownext">
+        <div><b>Until now</b><span>The wrists stayed in place, so each hand reached five neighbouring keys.</span></div>
+        <div><b>Next</b><span>The search does not care which joints it moves. Add the joints of the arm and the wrist joins the same search: the whole keyboard instead of five keys per hand. In the lab's version, SBTO already plans a robot arm and a hand together.</span></div>
+      </div></figcaption>
   </figure>
   <p class="sub">In simulation the moving wrist already plays at full speed:</p>
   <div class="grid">
