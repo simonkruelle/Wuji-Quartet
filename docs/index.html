@@ -10,81 +10,156 @@
 <meta property="og:image" content="https://simonkruelle.github.io/Wuji-Quartet/social_preview.png">
 <meta name="description" content="Two robot hands play the piano, and teach it to your fingers. Videos with sound, how it works, the studio, the pitch deck and the team.">
 <style>
-  :root { --bg: #f5f5f7; --card: #ffffff; --ink: #1d1d1f; --ink2: #5e6168; --rule: #d9dadf; --gold: #9a6f00; --chip: #ececf0; }
+  :root {
+    --bg: #fbf6ee; --card: #ffffff; --ink: #1b1c2e; --ink2: #5a5e72; --rule: #e7ddcf; --chip: #f2e9dc;
+    --coral: #e8503f; --sky: #1f8fd6; --sun: #f2b233; --pink: #d63a8e; --link: #c23a2b;
+    --shadow: 0 1px 2px rgba(27, 28, 46, .06), 0 8px 24px rgba(27, 28, 46, .07);
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #111214; --card: #1c1d20; --ink: #f2f2f4; --ink2: #9a9da4; --rule: #303237; --gold: #e8b856; --chip: #26272b; }
+    :root {
+      --bg: #0f1124; --card: #1a1d3a; --ink: #f5f3ff; --ink2: #a6aac6; --rule: #2a2e52; --chip: #252a4d;
+      --coral: #ff7a66; --sky: #5cb8ff; --sun: #f6c04f; --pink: #ff6fb7; --link: #ff9a88;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .28);
+    }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 64px; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
-  a { color: var(--gold); }
-  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); }
+  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); }
+  nav::after { content: ""; display: block; height: 4px; background: linear-gradient(90deg, var(--coral), var(--sun), var(--sky), var(--pink)); }
   nav div { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 4px 18px; overflow-x: auto; white-space: nowrap; font-size: 15px; }
-  nav a { color: var(--ink2); text-decoration: none; }
-  nav a:hover { color: var(--ink); }
+  nav a { color: var(--ink2); text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--coral); }
   nav .brand { color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: 8px; margin-right: 6px; }
   nav .brand img { width: 22px; height: 22px; }
   nav .grow { flex: 1; }
-  main { max-width: 1120px; margin: 0 auto; padding: 40px 16px 72px; }
-  h1 { font-size: clamp(38px, 7vw, 72px); line-height: 1.03; letter-spacing: -0.03em; margin: 0 0 14px; text-wrap: balance; }
-  .lead { font-size: clamp(19px, 2.3vw, 24px); line-height: 1.4; color: var(--ink2); max-width: 46ch; margin: 0 0 22px; }
-  h2 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.1; letter-spacing: -0.02em; margin: 72px 0 6px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 72px; }
+
+  /* top panel */
+  .top { background: linear-gradient(135deg, #1b1c4a 0%, #4b2a86 42%, #c2408a 74%, #f0684a 100%); color: #fff; border-radius: 28px; padding: 36px 40px 30px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; }
+  .award { display: flex; align-items: center; gap: 14px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); border-radius: 18px; padding: 10px 16px 10px 10px; margin: 0 0 26px; width: fit-content; max-width: 100%; }
+  .award img { width: 64px; height: 64px; border-radius: 10px; flex: none; }
+  .award p { margin: 0; font-size: 16px; line-height: 1.4; }
+  .award b { display: block; }
+  .award span { color: rgba(255, 255, 255, .78); font-size: 14px; }
+  h1 { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 16px; text-wrap: balance; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, #ffd166, #ffab7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(18px, 2vw, 22px); line-height: 1.42; color: rgba(255, 255, 255, .88); max-width: 44ch; margin: 0 0 24px; }
+  .piano { grid-column: 1 / -1; }
+  .piano p { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .9); }
+  .keys { position: relative; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; background: #101127; border-top: 6px solid #e8503f; border-radius: 10px 10px 14px 14px; padding: 0 8px 12px; box-shadow: 0 14px 30px rgba(0, 0, 0, .35); }
+  .keys a { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 168px; padding: 0 4px 16px; background: linear-gradient(#fffdf8 55%, #efe6d6 100%); border-radius: 0 0 9px 9px; box-shadow: inset 0 -9px 0 #d8cdbb, 0 5px 0 rgba(0, 0, 0, .45); color: #1b1c2e; font-weight: 700; font-size: 15px; line-height: 1.15; text-decoration: none; text-align: center; transition: transform .07s, box-shadow .07s, background .15s; }
+  .keys a::after { content: "↓"; font-size: 15px; color: var(--k); }
+  .keys a[href^="http"]::after { content: "↗"; }
+  .keys a:hover, .keys a:focus-visible { background: linear-gradient(#fffdf8 30%, color-mix(in srgb, var(--k) 45%, #fff) 100%); outline: none; }
+  .keys a:active, .keys a.down { transform: translateY(6px); box-shadow: inset 0 -3px 0 #d8cdbb, 0 1px 0 rgba(0, 0, 0, .45); }
+  .keys a:nth-of-type(4n+1) { --k: #e8503f; } .keys a:nth-of-type(4n+2) { --k: #e09a12; } .keys a:nth-of-type(4n+3) { --k: #1f8fd6; } .keys a:nth-of-type(4n) { --k: #d63a8e; }
+  .keys button { position: absolute; top: 0; width: 5.6%; height: 58%; margin: 0; padding: 0; border: 0; cursor: pointer; background: linear-gradient(#2b2c44, #0b0c1c); border-radius: 0 0 6px 6px; box-shadow: inset 0 -7px 0 #3a3c5c, 0 4px 6px rgba(0, 0, 0, .5); z-index: 2; transition: height .07s; }
+  .keys button:hover, .keys button:focus-visible { background: linear-gradient(#3a3c66, #14152e); outline: none; }
+  .keys button:active, .keys button.down { height: 56%; box-shadow: inset 0 -3px 0 #3a3c5c, 0 2px 3px rgba(0, 0, 0, .5); }
+  @media (max-width: 760px) {
+    .keys { padding: 0 5px 9px; gap: 2px; }
+    .keys a { height: 178px; padding: 0 0 10px; font-size: 14px; }
+    .keys button { height: 36%; width: 6.4%; }
+    .keys button:active, .keys button.down { height: 34.5%; }
+    .keys a span { writing-mode: vertical-rl; transform: rotate(180deg); }
+  }
+  .snaps { position: relative; aspect-ratio: 1 / 1.06; }
+  .snaps img { position: absolute; object-fit: cover; border: 7px solid #fff; border-bottom-width: 22px; border-radius: 6px; box-shadow: 0 16px 36px rgba(0, 0, 0, .38); transition: transform .2s; }
+  .snaps img:hover { transform: rotate(0deg) scale(1.04); z-index: 3; }
+  .snaps .s1 { width: 60%; aspect-ratio: 3 / 4; left: 36%; top: 2%; transform: rotate(4deg); }
+  .snaps .s2 { width: 58%; aspect-ratio: 4 / 3; left: 0; top: 52%; transform: rotate(-6deg); z-index: 2; }
+  .snaps .s3 { width: 36%; aspect-ratio: 3 / 4; left: 3%; top: 3%; transform: rotate(-4deg); }
+  .hero { margin: 18px 0 0; }
+  .hero video { aspect-ratio: 2 / 1; }
+  @media (max-width: 820px) {
+    .top { grid-template-columns: 1fr; padding: 24px 16px 18px; border-radius: 22px; }
+    .snaps { max-width: 380px; width: 100%; margin: 0 auto; }
+  }
+
+  /* numbers */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 14px; margin: 28px 0 0; }
+  .stat { border-radius: 20px; padding: 18px 20px 16px; color: #fff; }
+  .stat b { display: block; font-size: clamp(38px, 5vw, 54px); line-height: 1; letter-spacing: -0.03em; }
+  .stat span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.35; font-weight: 500; }
+  .stat:nth-child(1) { background: #e8503f; }
+  .stat:nth-child(2) { background: #1f7fc4; }
+  .stat:nth-child(3) { background: #f2b233; color: #1b1c2e; }
+  .stat:nth-child(4) { background: #c7327f; }
+
+  h2 { font-size: clamp(28px, 3.8vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 76px 0 8px; padding-top: 20px; position: relative; }
+  h2::before { content: ""; position: absolute; left: 0; top: 0; width: 64px; height: 7px; border-radius: 4px; background: var(--accent, var(--coral)); }
+  #what, #sim, #team { --accent: var(--coral); }
+  #how, #studio, #more { --accent: var(--sky); }
+  #real, #deck { --accent: var(--sun); }
+  #teach, #photos { --accent: var(--pink); }
   h3 { font-size: 19px; margin: 0 0 4px; }
+  h3.part { font-size: 24px; margin: 48px 0 6px; }
   .sub { color: var(--ink2); margin: 0 0 20px; max-width: 64ch; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
   .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
-  figure { margin: 0; background: var(--card); border-radius: 18px; overflow: hidden; }
+  figure { margin: 0; background: var(--card); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
   video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-  .hero video { aspect-ratio: 2 / 1; }
-  .armclip { display: grid; grid-template-columns: minmax(0, 300px) 1fr; align-items: center; margin: 0 0 20px; max-width: 800px; }
+  .armclip { display: grid; grid-template-columns: minmax(0, 300px) 1fr; align-items: center; margin: 0 0 20px; max-width: 800px; border-left: 0; }
   .armclip video { aspect-ratio: 9 / 16; }
   .armclip figcaption { padding: 22px 28px; }
   .armclip figcaption b { font-size: 21px; margin-bottom: 6px; }
   .armclip figcaption span { font-size: 16px; max-width: 48ch; }
   .armclip figcaption span + span { margin-top: 10px; }
+  .tag { display: inline-block; background: var(--coral); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .02em; border-radius: 999px; padding: 3px 11px; margin-bottom: 10px; }
+  @media (prefers-color-scheme: dark) { .tag { color: #1b1c2e; } }
   @media (max-width: 640px) { .armclip { grid-template-columns: 1fr; } .armclip video { max-height: 70vh; } .armclip figcaption { padding: 14px 18px 16px; } }
   figure img { display: block; width: 100%; height: auto; }
+  .shots img { aspect-ratio: 2040 / 1230; object-fit: cover; object-position: top; }
   figcaption { padding: 14px 18px 16px; }
   figcaption b { display: block; font-size: 17px; }
   figcaption span { color: var(--ink2); font-size: 15px; line-height: 1.4; display: block; }
-  .award { display: flex; align-items: center; gap: 16px; background: var(--card); border-radius: 18px; padding: 12px 18px 12px 12px; margin: 0 0 32px; width: fit-content; max-width: 100%; }
-  .award img { width: 72px; height: 72px; border-radius: 10px; flex: none; }
-  .award p { margin: 0; font-size: 16px; line-height: 1.4; }
-  .award b { display: block; }
-  .award span { color: var(--ink2); font-size: 14px; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
-  .btn { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 16px; }
-  .btn.ghost { background: var(--chip); color: var(--ink); }
-  .card { background: var(--card); border-radius: 18px; padding: 20px 22px; }
+  .card { background: var(--card); border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow); }
   .card p { margin: 0; color: var(--ink2); font-size: 16px; }
   .card .n { color: var(--ink); font-weight: 700; margin-top: 10px; }
-  .num { color: var(--gold); font-weight: 700; font-size: 15px; margin: 0 0 6px; }
+  .num { color: var(--c, var(--coral)); font-weight: 700; font-size: 15px; margin: 0 0 6px; }
+  .grid3 .card { border-top: 6px solid var(--c); background: color-mix(in srgb, var(--c) 7%, var(--card)); }
+  .grid3 .card:nth-child(3n+1) { --c: var(--coral); }
+  .grid3 .card:nth-child(3n+2) { --c: var(--sky); }
+  .grid3 .card:nth-child(3n) { --c: var(--pink); }
   ol.steps { list-style: none; counter-reset: s; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
-  ol.steps li { counter-increment: s; background: var(--card); border-radius: 16px; padding: 16px 18px; font-size: 15px; color: var(--ink2); line-height: 1.45; }
-  ol.steps li::before { content: counter(s); display: block; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+  ol.steps li { counter-increment: s; background: var(--card); border-radius: 16px; padding: 16px 18px; font-size: 15px; color: var(--ink2); line-height: 1.45; box-shadow: var(--shadow); }
+  ol.steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; margin-bottom: 8px; }
+  ol.steps li:nth-child(1) { --c: #e8503f; } ol.steps li:nth-child(2) { --c: #e07a2c; } ol.steps li:nth-child(3) { --c: #c7327f; } ol.steps li:nth-child(4) { --c: #7a48c9; } ol.steps li:nth-child(5) { --c: #1f7fc4; }
   ol.steps b { color: var(--ink); display: block; font-size: 16px; }
-  .wide { background: #fff; border-radius: 18px; padding: 14px; margin: 0 0 16px; }
+  .wide { background: #fff; border-radius: 18px; padding: 14px; margin: 0 0 16px; box-shadow: var(--shadow); }
   .wide img { display: block; width: 100%; height: auto; border-radius: 8px; }
   ul.facts { margin: 18px 0 0; padding-left: 20px; color: var(--ink2); max-width: 78ch; }
   ul.facts b { color: var(--ink); }
-  .photos { columns: 3 280px; column-gap: 12px; }
-  .photos img { width: 100%; height: auto; border-radius: 14px; display: block; margin: 0 0 12px; break-inside: avoid; }
+  ul.facts li::marker { color: var(--coral); }
+  .photos { columns: 3 280px; column-gap: 14px; }
+  .photos img { width: 100%; height: auto; border-radius: 16px; display: block; margin: 0 0 14px; break-inside: avoid; box-shadow: var(--shadow); transition: transform .2s; }
+  .photos img:hover { transform: scale(1.02) rotate(-.6deg); }
   .teamphoto { margin: 0 0 16px; }
-  .teamphoto img { aspect-ratio: auto; }
   .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; }
-  .member { background: var(--card); border-radius: 18px; padding: 22px 18px; text-align: center; }
-  .member img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 14px; }
+  .member { background: var(--card); border-radius: 18px; padding: 24px 18px 20px; text-align: center; box-shadow: var(--shadow); transition: transform .2s; }
+  .member:hover { transform: translateY(-4px) rotate(-.6deg); }
+  .member img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 14px; border: 5px solid var(--c); padding: 3px; background: var(--card); }
+  .member:nth-child(1) { --c: var(--coral); } .member:nth-child(2) { --c: var(--sky); } .member:nth-child(3) { --c: var(--pink); } .member:nth-child(4) { --c: var(--sun); }
   .member p { margin: 4px 0 10px; color: var(--ink2); font-size: 15px; line-height: 1.4; }
   .member .links { font-size: 15px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
   .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: stretch; }
-  .slide { background: #0e0e10; color: #fafafa; border-radius: 18px; padding: 32px 30px; display: flex; flex-direction: column; justify-content: center; min-height: 250px; text-decoration: none; }
-  .slide small { color: #e8b856; font-weight: 600; font-size: 14px; }
+  .slide { background: linear-gradient(135deg, #1b1c4a 0%, #4b2a86 55%, #c2408a 100%); color: #fff; border-radius: 18px; padding: 32px 30px; display: flex; flex-direction: column; justify-content: center; min-height: 250px; text-decoration: none; box-shadow: var(--shadow); transition: transform .2s; }
+  .slide:hover { transform: translateY(-3px); }
+  .slide small { color: #ffd166; font-weight: 600; font-size: 14px; }
   .slide b { font-size: clamp(34px, 5vw, 52px); letter-spacing: -0.02em; line-height: 1.05; margin: 10px 0; }
-  .slide span { color: #a3a3a3; font-size: 17px; }
+  .slide span { color: rgba(255, 255, 255, .8); font-size: 17px; }
   ul.links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
-  ul.links a { display: block; background: var(--card); border-radius: 16px; padding: 16px 18px; text-decoration: none; color: var(--ink); font-weight: 600; }
+  ul.links a { display: block; background: var(--card); border-radius: 16px; padding: 16px 18px; text-decoration: none; color: var(--ink); font-weight: 600; box-shadow: var(--shadow); border-left: 6px solid var(--c); }
+  ul.links li:nth-child(4n+1) { --c: var(--coral); } ul.links li:nth-child(4n+2) { --c: var(--sun); } ul.links li:nth-child(4n+3) { --c: var(--sky); } ul.links li:nth-child(4n) { --c: var(--pink); }
   ul.links span { display: block; color: var(--ink2); font-weight: 400; font-size: 15px; margin-top: 2px; }
-  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--ink2); font-size: 15px; line-height: 1.7; }
+  footer { margin-top: 72px; color: var(--ink2); font-size: 15px; line-height: 1.7; }
+  footer::before { content: ""; display: block; height: 26px; margin-bottom: 18px; border-radius: 0 0 6px 6px; border-top: 4px solid var(--coral);
+    background:
+      repeating-linear-gradient(90deg, transparent 0 17px, #1b1c2e 17px 29px, transparent 29px 40px) 0 0 / 280px 15px repeat-x,
+      repeating-linear-gradient(90deg, #fff 0 38px, #1b1c2e 38px 40px); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -102,22 +177,55 @@
 </div></nav>
 <main id="top">
 
-  <div class="award">
-    <img src="media/leukerbad_robotics_carnival_26.jpg" alt="Leukerbad Robotics Carnival '26 logo">
-    <p><b>🏆 Category winner: Elderly and Rehabilitation · 🥉 3rd place overall</b><span>Leukerbad Robotics Carnival '26 · Hackathon, 14 to 16 Nov 2026</span></p>
-  </div>
-  <h1>Two robot hands play the piano, and teach it to your fingers.</h1>
-  <p class="lead">Nobody showed the robot how. Every finger motion is found by a search in simulation, SBTO, then played on a real piano. Built in one weekend by four people. Every video here has sound.</p>
-  <div class="buttons">
-    <a class="btn" href="#deck">Pitch deck</a>
-    <a class="btn ghost" href="https://github.com/simonkruelle/Wuji-Quartet">Code on GitHub</a>
-    <a class="btn ghost" href="https://github.com/simonkruelle/Wuji-Quartet#readme">Read the README</a>
-  </div>
+  <header class="top">
+    <div>
+      <div class="award">
+        <img src="media/leukerbad_robotics_carnival_26.jpg" alt="Leukerbad Robotics Carnival '26 logo">
+        <p><b>🏆 Category winner: Elderly and Rehabilitation · 🥉 3rd place overall</b><span>Leukerbad Robotics Carnival '26 · Hackathon, 14 to 16 Nov 2026</span></p>
+      </div>
+      <h1>Two robot hands <em>play the piano</em>, and teach it to your fingers.</h1>
+      <p class="lead">Nobody showed the robot how. Every finger motion is found by a search in simulation, SBTO, then played on a real piano. Built in one weekend in the Swiss Alps by four people.</p>
+    </div>
+    <div class="snaps">
+      <img class="s3" src="photos/tablet_piano.jpg" alt="Trying the gloved robot hand on a tablet piano at the hackathon tables">
+      <img class="s1" src="photos/team_banner.jpg" alt="The four of us next to the Leukerbad Robotics Carnival '26 banner, mountains behind">
+      <img class="s2" src="photos/team_evening.jpg" alt="The four of us in the evening, in pink light">
+    </div>
+    <div class="piano">
+      <p>♪ Play a key. Each one takes you to a part of this page.</p>
+      <div class="keys">
+        <a href="#korobeiniki" data-f="261.63"><span>Watch</span></a>
+        <a href="#how" data-f="293.66"><span>SBTO</span></a>
+        <a href="#real" data-f="329.63"><span>Real hands</span></a>
+        <a href="#teach" data-f="349.23"><span>Teach</span></a>
+        <a href="#studio" data-f="392.0"><span>Studio</span></a>
+        <a href="#sim" data-f="440.0"><span>Simulation</span></a>
+        <a href="#deck" data-f="493.88"><span>Pitch deck</span></a>
+        <a href="#photos" data-f="523.25"><span>Photos</span></a>
+        <a href="#team" data-f="587.33"><span>Team</span></a>
+        <a href="https://github.com/simonkruelle/Wuji-Quartet" data-f="659.25"><span>Code</span></a>
+        <button type="button" data-f="277.18" style="left: calc(10% - 2.8%)" aria-label="Play C sharp"></button>
+        <button type="button" data-f="311.13" style="left: calc(20% - 2.8%)" aria-label="Play D sharp"></button>
+        <button type="button" data-f="369.99" style="left: calc(40% - 2.8%)" aria-label="Play F sharp"></button>
+        <button type="button" data-f="415.3" style="left: calc(50% - 2.8%)" aria-label="Play G sharp"></button>
+        <button type="button" data-f="466.16" style="left: calc(60% - 2.8%)" aria-label="Play A sharp"></button>
+        <button type="button" data-f="554.37" style="left: calc(80% - 2.8%)" aria-label="Play high C sharp"></button>
+        <button type="button" data-f="622.25" style="left: calc(90% - 2.8%)" aria-label="Play high D sharp"></button>
+      </div>
+    </div>
+  </header>
 
   <figure class="hero" id="korobeiniki">
     <video controls playsinline preload="metadata" poster="media/real_korobeiniki_two_hands.jpg" src="media/real_korobeiniki_two_hands.mp4"></video>
-    <figcaption><b>Korobeiniki, both real hands</b><span>15 Nov. The Russian folk song many know from Tetris, speeding up. Melody right, accompaniment left. The wrists stay where they are; every finger motion comes from the plan.</span></figcaption>
+    <figcaption><b>Korobeiniki, both real hands · sound on 🔊</b><span>15 Nov. The Russian folk song many know from Tetris, speeding up. Melody right, accompaniment left. The wrists stay where they are; every finger motion comes from the plan.</span></figcaption>
   </figure>
+
+  <div class="stats">
+    <div class="stat"><b>0</b><span>demonstrations. Nobody showed the robot how.</span></div>
+    <div class="stat"><b>40</b><span>joints in step: two hands, 20 each.</span></div>
+    <div class="stat"><b>1,000</b><span>commands a second to every hand.</span></div>
+    <div class="stat"><b>1</b><span>weekend, four people, one upright piano.</span></div>
+  </div>
 
   <h2 id="what">Three things it does</h2>
   <p class="sub">Why a piano: it grades dexterity by itself. Every note is right or wrong, early or late.</p>
@@ -146,11 +254,11 @@
     <figure><img src="hand.png" alt="Wuji Hand 2.2: 20 joints, 1 kHz control, 800 g, 12 V"><figcaption><b>Wuji Hand 2.2</b><span>20 joints, controlled 1,000 times a second.</span></figcaption></figure>
     <figure><img src="setup.png" alt="Mount: flange 6 cm above the white keys, 12 cm in front of the keys, level"><figcaption><b>Where the hand sits</b><span>Level, 6 cm above the white keys. The wrist does not move.</span></figcaption></figure>
   </div>
-  <h3 id="wrist" style="font-size: 24px; margin: 44px 0 6px">Next: the arm moves the wrist</h3>
+  <h3 id="wrist" class="part">Next: the arm moves the wrist</h3>
   <p class="sub">The search does not care which joints it moves. For the pieces above the wrists stayed in place, so each hand reaches five neighbouring keys. Add the joints of the arm the hand is mounted on, and the wrist becomes part of the same search: the whole keyboard instead of five keys per hand. In the lab's version, SBTO already plans a robot arm and a hand together.</p>
   <figure class="armclip" id="arm">
     <video controls playsinline preload="metadata" poster="media/real_arm_stille_nacht.jpg" src="media/real_arm_stille_nacht.mp4"></video>
-    <figcaption><b>First test on a real arm: Stille Nacht</b><span>One hand on a RobCo robot arm plays Silent Night, and the arm moves the hand along the keyboard.</span><span>A first test at the end of the weekend: one hand, slow on purpose. It shows where this goes next.</span></figcaption>
+    <figcaption><span class="tag">Real robot arm</span><b>First test on a real arm: Stille Nacht</b><span>One hand on a RobCo robot arm plays Silent Night, and the arm moves the hand along the keyboard.</span><span>A first test at the end of the weekend: one hand, slow on purpose. It shows where this goes next.</span></figcaption>
   </figure>
   <p class="sub">In simulation the moving wrist already plays at full speed:</p>
   <div class="grid">
@@ -164,7 +272,7 @@
     </figure>
   </div>
 
-  <h3 id="beyond" style="font-size: 24px; margin: 44px 0 6px">Beyond the piano: human motion in, robot motion out</h3>
+  <h3 id="beyond" class="part">Beyond the piano: human motion in, robot motion out</h3>
   <p class="sub">The search does not know what a piano is. It needs three things: what a human did, a simulator, and a score. That makes it a way to retarget human motion in general, not only to play notes.</p>
   <div class="grid3">
     <div class="card"><p class="num">A humanoid at the piano</p><h3>The whole player, not two hands</h3><p>Record a person sitting at the piano in 3D, and the same search can fit a humanoid's body, arms and hands to that recording.</p></div>
@@ -175,7 +283,7 @@
   <p class="sub" style="margin-top: 18px">The full method, with every number: <a href="https://github.com/simonkruelle/Wuji-Quartet#how-it-works-sbto">How it works, in the README</a>.</p>
 
   <h2 id="real">On the real hands</h2>
-  <p class="sub">Two Wuji Hand 2 on an upright piano, full speed. Korobeiniki is at the top of the page.</p>
+  <p class="sub">Two Wuji Hand 2 on an upright piano, full speed. Every video on this page has sound. Korobeiniki is at the top.</p>
   <div class="grid">
     <figure id="jingle">
       <video controls playsinline preload="metadata" poster="media/real_jingle_two_hands.jpg" src="media/real_jingle_two_hands.mp4"></video>
@@ -202,7 +310,7 @@
 
   <h2 id="studio">The studio</h2>
   <p class="sub">One browser window for everything: pick a song, search a plan with a time estimate, play it on one or two hands, or give a lesson. It also runs from a laptop or phone next to the piano.</p>
-  <div class="grid">
+  <div class="grid shots">
     <figure><img src="studio/library.png" alt="The studio's library: pieces on the left, the selected piece with its notes and its plans on the right" loading="lazy"><figcaption><b>Library</b><span>Our pieces, 14 Christmas songs, 153 recorded piano performances, and your own MIDI files.</span></figcaption></figure>
     <figure><img src="studio/retarget.png" alt="Retarget: piece, hand, how detailed the search is, and the time it will take" loading="lazy"><figcaption><b>Retarget</b><span>The search, for one hand or both, with the time it will take before you start.</span></figcaption></figure>
     <figure><img src="studio/play.png" alt="Play: two hands, notes falling onto the keyboard in step with the hands" loading="lazy"><figcaption><b>Play and Teach</b><span>Notes fall onto the keyboard in step with the hands. Stop is always in the top bar.</span></figcaption></figure>
@@ -259,14 +367,11 @@
   </div>
 
   <h2 id="photos">Photos</h2>
-  <p class="sub">From the weekend in Leukerbad.</p>
+  <p class="sub">From the weekend in Leukerbad: mountains, robots and one upright piano.</p>
   <div class="photos">
-    <img src="photos/team_banner.jpg" alt="The four of us next to the Leukerbad Robotics Carnival '26 banner, mountains behind" loading="lazy">
-    <img src="photos/tablet_piano.jpg" alt="Trying the gloved robot hand on a tablet piano at the hackathon tables" loading="lazy">
     <img src="photos/lesson.jpg" alt="A lesson at the upright piano with the robot hand resting on the learner's hand" loading="lazy">
     <img src="photos/coding.jpg" alt="Coding at the hackathon tables, the robot hand next to the laptop" loading="lazy">
     <img src="photos/arm_at_piano.jpg" alt="A Wuji hand in a black glove, mounted on a robot arm, at the upright piano" loading="lazy">
-    <img src="photos/team_evening.jpg" alt="The four of us in the evening, in pink light" loading="lazy">
     <img src="photos/hand_in_hall.jpg" alt="The gloved robot hand held up in the hall before the pitches" loading="lazy">
     <img src="photos/humanoid.jpg" alt="One of us holding a small humanoid robot among the robots at the carnival" loading="lazy">
     <img src="photos/camera.jpg" alt="A laptop webcam tracking a raised hand while the robot hand copies it" loading="lazy">
@@ -321,5 +426,33 @@
   </footer>
 
 </main>
+<script>
+(function () {
+  var ctx;
+  function tone(f) {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var t = ctx.currentTime, out = ctx.createGain();
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.exponentialRampToValueAtTime(0.2, t + 0.012);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+      out.connect(ctx.destination);
+      [[1, "triangle", 1], [2, "sine", 0.3], [3, "sine", 0.1]].forEach(function (h) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = h[1]; o.frequency.value = f * h[0]; g.gain.value = h[2];
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.35);
+      });
+    } catch (e) {}
+  }
+  document.querySelectorAll(".keys [data-f]").forEach(function (k) {
+    k.addEventListener("click", function () {
+      tone(+k.dataset.f);
+      k.classList.add("down");
+      setTimeout(function () { k.classList.remove("down"); }, 160);
+    });
+  });
+})();
+</script>
 </body>
 </html>
