@@ -1,8 +1,8 @@
 """The project's logo, the award banner and the GitHub social preview, in the colours and type of docs/banner.png.
 
-  python docs/make_brand.py        # docs/logo.svg, docs/logo.png, docs/award.png, docs/social_preview.png
+  python docs/make_brand.py        # docs/logo.svg, docs/logo.png, docs/award.png, docs/page_button.png, docs/social_preview.png
 
-Needs Pillow only. The logo is four piano keys, one per player of the quartet; the gold one is the key being played."""
+Needs Pillow only. It also rounds the corners of docs/banner.png (made by make_figures.py), so the README's boxes match the project page. The logo is four piano keys, one per player of the quartet; the gold one is the key being played."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -54,11 +54,42 @@ def logo_png(size):
     return im
 
 
-# ---------------------------------------------------------------- award banner, as wide as docs/banner.png
-def award(w=1760, h=320):
+def rounded(im, radius):
+    """Transparent rounded corners, like the boxes on the project page."""
+    im = im.convert("RGBA"); k = 4
+    mask = Image.new("L", (im.width * k, im.height * k), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width * k - 1, im.height * k - 1), radius=radius * k, fill=255)
+    im.putalpha(mask.resize(im.size, Image.LANCZOS)); return im
+
+
+def slate(w, h):
     im = Image.new("RGB", (w, h), INK); dr = ImageDraw.Draw(im)
     for y in range(h):                                           # the banner's slate, a little lighter at the top
         c = tuple(int(a + (b - a) * y / h) for a, b in zip((40, 43, 52), INK)); dr.line((0, y, w, y), fill=c)
+    return im, dr
+
+
+# ---------------------------------------------------------------- the README's button to the project page
+def page_button(w=1760, h=300):
+    im, dr = slate(w, h); x = 72
+    dr.text((x, 50), "THE PROJECT PAGE", font=font("Medium", 26), fill=GOLD)
+    dr.text((x, 90), "The whole project on one page", font=serif(60), fill=IVORY)
+    dr.text((x, 178), "Videos with sound  ·  a lesson  ·  the pitch  ·  photos  ·  the team", font=font("Light", 34), fill=IVORY)
+    dr.text((x, 234), "simonkruelle.github.io/Wuji-Quartet", font=font("Regular", 24), fill=MUTED)
+    k = 4; bw, bh = 470, 112; x0, y0 = w - 72 - bw, (h - bh) // 2                  # the gold button, drawn large and scaled down for clean edges
+    pill = Image.new("RGBA", (bw * k, bh * k), (0, 0, 0, 0)); pd = ImageDraw.Draw(pill)
+    pd.rounded_rectangle((0, 0, bw * k - 1, bh * k - 1), radius=bh * k // 2, fill=GOLD + (255,))
+    f = font("SemiBold", 40 * k); label = "Open the page"; tw = pd.textlength(label, font=f); tri = 30 * k; gap = 22 * k
+    sx = (bw * k - (tri + gap + tw)) / 2; cy = bh * k / 2
+    pd.polygon([(sx, cy - tri * 0.6), (sx, cy + tri * 0.6), (sx + tri, cy)], fill=INK + (255,))
+    pd.text((sx + tri + gap, cy), label, font=f, fill=INK + (255,), anchor="lm")
+    pill = pill.resize((bw, bh), Image.LANCZOS); im.paste(pill, (x0, y0), pill)
+    return rounded(im, 56)
+
+
+# ---------------------------------------------------------------- award banner, as wide as docs/banner.png
+def award(w=1760, h=320):
+    im, dr = slate(w, h)
     ev = Image.open(os.path.join(HERE, "media/leukerbad_robotics_carnival_26.jpg")).convert("RGB").resize((232, 232), Image.LANCZOS)
     mask = Image.new("L", ev.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, *ev.size), radius=22, fill=255)
     im.paste(ev, (44, 44), mask)
@@ -70,13 +101,14 @@ def award(w=1760, h=320):
     dr.line((x + 2, 196, x + 98, 196), fill=GOLD, width=4)
     dr.text((x, 214), "3rd place overall", font=font("Regular", 40), fill=IVORY)
     dr.text((x, 266), "14 to 16 Nov 2026  ·  Leukerbad, Switzerland  ·  Simon, Henry, Sima, Sebas", font=font("Regular", 24), fill=MUTED)
-    return im
+    return rounded(im, 56)
 
 
 # ---------------------------------------------------------------- social preview (GitHub: 1280 x 640)
 def social(w=1280, h=640):
     im = Image.new("RGB", (w, h), INK); dr = ImageDraw.Draw(im)
-    ban = Image.open(os.path.join(HERE, "banner.png")).convert("RGB")
+    ban = Image.open(os.path.join(HERE, "banner.png")).convert("RGBA")
+    ban = Image.alpha_composite(Image.new("RGBA", ban.size, INK + (255,)), ban).convert("RGB")     # its corners are transparent
     ban = ban.resize((w, int(ban.height * w / ban.width)), Image.LANCZOS); im.paste(ban, (0, 0))
     y0 = ban.height
     dr.rectangle((0, y0, w, h), fill=INK); dr.line((0, y0, w, y0), fill=(46, 49, 58), width=2)
@@ -91,5 +123,7 @@ if __name__ == "__main__":
     open(os.path.join(HERE, "logo.svg"), "w").write(logo_svg())
     logo_png(512).save(os.path.join(HERE, "logo.png"))
     award().save(os.path.join(HERE, "award.png"), optimize=True)
+    page_button().save(os.path.join(HERE, "page_button.png"), optimize=True)
+    rounded(Image.open(os.path.join(HERE, "banner.png")), 51).save(os.path.join(HERE, "banner.png"), optimize=True)
     social().save(os.path.join(HERE, "social_preview.png"), optimize=True)
-    print("logo.svg, logo.png, award.png, social_preview.png")
+    print("logo.svg, logo.png, award.png, page_button.png, banner.png (corners), social_preview.png")

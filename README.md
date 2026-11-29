@@ -12,15 +12,11 @@ The finger plan is found in simulation, rehearsed on five slightly different pia
 
 <br>
 
-<h3><a href="https://simonkruelle.github.io/Wuji-Quartet/">▶ The project page: simonkruelle.github.io/Wuji-Quartet</a></h3>
+<a href="https://simonkruelle.github.io/Wuji-Quartet/"><img src="docs/page_button.png" width="880" alt="Open the project page, simonkruelle.github.io/Wuji-Quartet: the whole project on one page, with videos with sound, a lesson, the pitch, photos and the team"></a>
 
-<a href="https://simonkruelle.github.io/Wuji-Quartet/"><img src="docs/site_preview.jpg" width="880" alt="The Wuji Quartet project page: two robot hands play the piano, and teach it to your fingers. Click to open it."></a>
+<sub>This repository is the code behind it. The keys below jump to its parts.</sub>
 
-**The whole project lives there:** the videos with sound, a lesson on a real hand, the winning pitch, photos and the team. Its piano keys play.
-<br>
-This repository is the code behind it.
-
-<br>
+<br><br>
 
 <p align="center"><a href="https://simonkruelle.github.io/Wuji-Quartet/"><img src="docs/keys/00_website.png" width="9.9%" alt="Website"></a><a href="#teach-the-robot-shows-your-fingers-the-piece"><img src="docs/keys/01_teach.png" width="9.9%" alt="Teach"></a><a href="#any-song"><img src="docs/keys/02_any_song.png" width="9.9%" alt="Any song"></a><a href="#the-studio"><img src="docs/keys/03_studio.png" width="9.9%" alt="Studio"></a><a href="#how-it-works-sbto"><img src="docs/keys/04_sbto.png" width="9.9%" alt="SBTO"></a><a href="#on-the-real-hands"><img src="docs/keys/05_real_hands.png" width="9.9%" alt="Real hands"></a><a href="#in-simulation"><img src="docs/keys/06_simulation.png" width="9.9%" alt="Simulation"></a><a href="#team"><img src="docs/keys/07_team.png" width="9.9%" alt="Team"></a><a href="#use-it"><img src="docs/keys/08_run_it.png" width="9.9%" alt="Run it"></a><a href="#plans-in-this-repo"><img src="docs/keys/09_plans.png" width="9.9%" alt="Plans"></a></p>
 
