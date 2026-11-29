@@ -302,11 +302,11 @@ Not built yet.
 
 ## Acknowledgements
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logos/eiii_white.png"><img src="docs/logos/eiii_black.png" width="260" alt="Edelweiss Innovation & Intelligence Institute (EIII)"></picture></p>
+<p align="center"><a href="https://www.eiii-ch.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logos/eiii_white.png"><img src="docs/logos/eiii_black.png" width="260" alt="Edelweiss Innovation & Intelligence Institute (EIII)"></picture></a></p>
 
 | Thank you to | For |
 |---|---|
-| **Edelweiss Innovation & Intelligence Institute (EIII)** | the hardware support that made this project possible, and the hackathon weekend at the Leukerbad Robotics Carnival '26 |
+| **[Edelweiss Innovation & Intelligence Institute (EIII)](https://www.eiii-ch.com/)** | the hardware support that made this project possible, and the hackathon weekend at the Leukerbad Robotics Carnival '26 |
 | **[WUJI](https://wuji.tech/)** | their support; every note is played by two Wuji Hand 2 |
 | **[RobCo](https://www.rob.co/)** | their support; a RobCo robot arm moved the hand along the keyboard in our first test with a moving wrist |
 
