@@ -146,18 +146,51 @@
   .endkeys b:hover { background: linear-gradient(#4a4b51, #1a1a1c); }
   .endkeys b.down { height: 58%; box-shadow: inset 0 -3px 0 #3e3f44, 0 2px 3px rgba(0, 0, 0, .5); }
   @media (max-width: 760px) { .endkeys i { height: 104px; } }
+  /* Teach: the highlighted panel */
+  .feature { background: linear-gradient(160deg, #2a2b30 0%, #0e0e10 62%); color: #fff; border: 1px solid rgba(255, 255, 255, .08); border-radius: 28px; padding: 34px 40px 30px; margin: 76px 0 0; }
+  .feature h2 { margin-top: 0; }
+  .feature h2::before { background: #fff; }
+  .feature .kicker { margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+  .feature .lead2 { font-size: clamp(18px, 2vw, 21px); line-height: 1.45; color: rgba(255, 255, 255, .86); max-width: 58ch; margin: 0 0 24px; }
+  .lessons { display: grid; grid-template-columns: 1fr 3.21fr; gap: 16px; align-items: start; }
+  .lessons figure { background: rgba(255, 255, 255, .06); box-shadow: none; }
+  .lessons .tall video { aspect-ratio: 464 / 832; }
+  .lessons .wide2 video { aspect-ratio: 832 / 464; }
+  .lessons figcaption b { color: #fff; }
+  .lessons figcaption span { color: rgba(255, 255, 255, .68); }
+  .safe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin: 20px 0 0; }
+  .safe div { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; padding: 16px 18px; }
+  .safe b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .safe span { display: block; color: rgba(255, 255, 255, .72); font-size: 15px; line-height: 1.45; }
+  .feature .why { margin: 20px 0 0; color: rgba(255, 255, 255, .72); font-size: 15px; max-width: 80ch; }
+  .feature .why a { color: #fff; font-weight: 600; }
+  @media (max-width: 700px) { .feature { padding: 24px 16px 20px; border-radius: 22px; } .lessons { grid-template-columns: 1fr; } .lessons .tall video { max-height: 72vh; } }
+
+  /* Pitch deck: the first slide, clearly a link */
+  @font-face { font-family: "Caveat Note"; src: url("fonts/caveat-note.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: start; margin-top: 92px; }
+  .slidewrap { position: relative; }
+  .slidelink { display: block; position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule), var(--shadow); transition: transform .2s, box-shadow .2s; }
+  .slidelink img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .slidelink .open { position: absolute; right: 4%; top: 50%; background: #fff; color: #0e0e10; font-weight: 700; font-size: 16px; padding: 10px 18px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); transition: background .15s, color .15s; }
+  .slidelink:hover, .slidelink:focus-visible { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--ink), var(--shadow); outline: none; }
+  .slidelink:hover .open, .slidelink:focus-visible .open { background: #0e0e10; color: #fff; box-shadow: 0 0 0 2px #fff, 0 6px 18px rgba(0, 0, 0, .45); }
+  .chalk { position: absolute; right: 2%; top: -96px; width: 290px; height: 118px; color: var(--ink); pointer-events: none; overflow: visible; z-index: 2; }
+  .chalk text { font-family: "Caveat Note", "Segoe Print", "Bradley Hand", cursive; font-weight: 600; font-size: 31px; fill: currentColor; }
+  .chalk path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 520px) { .chalk { width: 240px; height: 98px; top: -84px; } .slidelink .open { font-size: 14px; padding: 7px 13px; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <nav><div>
   <a class="brand" href="#top"><img src="logo.svg" alt="">Wuji Quartet</a>
+  <a href="#teach">Teach</a>
+  <a href="#deck">Pitch deck</a>
   <a href="#how">SBTO</a>
   <a href="#real">Real hands</a>
-  <a href="#teach">Teach</a>
   <a href="#studio">Studio</a>
   <a href="#sim">Simulation</a>
-  <a href="#deck">Pitch deck</a>
   <a href="#team">Team</a>
   <span class="grow"></span>
   <a href="https://github.com/simonkruelle/Wuji-Quartet">GitHub ↗</a>
@@ -182,12 +215,12 @@
       <p>♪ Play a key. Each one takes you to a part of this page.</p>
       <div class="keys">
         <a href="#korobeiniki" data-f="261.63"><span>Watch</span></a>
-        <a href="#how" data-f="293.66"><span>SBTO</span></a>
-        <a href="#real" data-f="329.63"><span>Real hands</span></a>
-        <a href="#teach" data-f="349.23"><span>Teach</span></a>
-        <a href="#studio" data-f="392.0"><span>Studio</span></a>
-        <a href="#sim" data-f="440.0"><span>Simulation</span></a>
-        <a href="#deck" data-f="493.88"><span>Pitch deck</span></a>
+        <a href="#teach" data-f="293.66"><span>Teach</span></a>
+        <a href="#deck" data-f="329.63"><span>Pitch deck</span></a>
+        <a href="#how" data-f="349.23"><span>SBTO</span></a>
+        <a href="#real" data-f="392.0"><span>Real hands</span></a>
+        <a href="#studio" data-f="440.0"><span>Studio</span></a>
+        <a href="#sim" data-f="493.88"><span>Simulation</span></a>
         <a href="#photos" data-f="523.25"><span>Photos</span></a>
         <a href="#team" data-f="587.33"><span>Team</span></a>
         <a href="https://github.com/simonkruelle/Wuji-Quartet" data-f="659.25"><span>Code</span></a>
@@ -220,6 +253,64 @@
     <div class="card"><p class="num">1 · Search</p><h3>SBTO finds the motion</h3><p>From the notes of any MIDI file, or from a recorded pianist. No teleoperation, no demonstration on the robot, no training run.</p><p class="n">About 20 s per hand</p></div>
     <div class="card"><p class="num">2 · Play</p><h3>One or two real hands play it</h3><p>At full speed, in step, on a real upright piano.</p><p class="n">5 pieces with both hands</p></div>
     <div class="card"><p class="num">3 · Teach</p><h3>The robot hand guides your hand</h3><p>It rests on your hand and presses your fingers through the piece, phrase by phrase.</p><p class="n">Down to 0.3 A finger current in a lesson</p></div>
+  </div>
+
+  <section class="feature" id="teach">
+    <p class="kicker">Teach mode</p>
+    <h2>It teaches your fingers</h2>
+    <p class="lead2">The robot hand rests on yours and presses your fingers onto the right keys, at the right time. The same plan that moves the robot's fingers moves yours.</p>
+    <div class="lessons">
+      <figure class="tall" id="lesson">
+        <video controls playsinline preload="metadata" poster="media/real_teach.jpg" src="media/real_teach.mp4"></video>
+        <figcaption><b>Hand on hand</b><span>The robot plays the tune through the learner's fingers.</span></figcaption>
+      </figure>
+      <figure class="wide2" id="lesson-sebas">
+        <video controls playsinline preload="metadata" poster="media/real_teach_ode.jpg" src="media/real_teach_ode.mp4"></video>
+        <figcaption><b>Sebas takes a lesson</b><span>Ode to Joy on the real hand, 16 Nov.</span></figcaption>
+      </figure>
+    </div>
+    <div class="safe">
+      <div><b>Gentle by design</b><span>Every finger motor runs under a current limit, and that caps how hard it can press. In our lessons we took it down to 0.3 A, a fifth of the 1.5 A ceiling.</span></div>
+      <div><b>Checked before it moves</b><span>The software reads the limit back from the hand and refuses to start if it is higher than asked.</span></div>
+      <div><b>Out at any moment</b><span>Slide your hand out sideways whenever you like. Stop, always on screen, makes the hand go limp.</span></div>
+      <div><b>At your pace</b><span>One phrase or the whole piece, at 50, 75 or 100 % speed, 1 to 10 rounds, only the fingers you practise.</span></div>
+    </div>
+    <p class="why">Why it matters: in a care home or after a stroke, a hand that guides yours through a song you know. <a href="#deck">Our pitch ↓</a><br>First lessons ran on the real hand on 16 Nov. Next: measure what a learner gains.</p>
+  </section>
+
+  <h2 id="deck">Pitch deck</h2>
+  <p class="sub">The four-minute pitch that won the Elderly and Rehabilitation track: music as the way into care homes.</p>
+  <div class="deck">
+    <div class="slidewrap">
+      <svg class="chalk" viewBox="0 0 290 118" aria-hidden="true">
+        <defs><filter id="chalkfx" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="8" result="g"/>
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.1" result="m"/>
+          <feComposite in="d" in2="m" operator="in"/>
+        </filter></defs>
+        <g filter="url(#chalkfx)">
+          <text x="6" y="30" transform="rotate(-3 6 30)">the winning pitch,</text>
+          <text x="22" y="62" transform="rotate(-3 22 62)">click to open!</text>
+          <path d="M194 50 C 236 40, 266 56, 262 94"/>
+          <path d="M249 81 L 262 97 L 275 83"/>
+        </g>
+      </svg>
+      <a class="slidelink" href="https://claude.ai/artifact/BqkWh4L3P11TKhmxW5NCEM" target="_blank" rel="noopener">
+        <img src="deck_cover.jpg" alt="The first slide of our pitch deck: Helga's song, a piano keyboard along the bottom">
+        <span class="open">▶ Open the slides</span>
+      </a>
+    </div>
+    <div class="card">
+      <h3>The story in four lines</h3>
+      <ul class="facts" style="margin-top: 8px">
+        <li>Carers are missing: 115,000 care posts are unfilled in Germany today (German Nursing Council, 2025).</li>
+        <li>Humanoid robots could help, but to residents they can feel scary. A robot that plays the songs they know becomes familiar.</li>
+        <li>The same hand can guide a patient's hand: music-supported therapy improves hand function after a stroke.</li>
+        <li>Start with a hand that plays. Grow into a humanoid that leads music sessions.</li>
+      </ul>
+    </div>
   </div>
 
   <h2 id="how">How it works: SBTO</h2>
@@ -282,19 +373,6 @@
     </figure>
   </div>
 
-  <h2 id="teach">Teach</h2>
-  <p class="sub">The plan that moves the robot's fingers can move yours. This is our pitch for care homes and rehabilitation: a robot that plays the songs residents know becomes familiar, and the same hand can guide a patient's hand.</p>
-  <div class="grid">
-    <figure id="lesson">
-      <video controls playsinline preload="metadata" src="media/real_teach.mp4"></video>
-      <figcaption><b>A lesson, close</b><span>The robot hand plays the tune through the learner's fingers.</span></figcaption>
-    </figure>
-    <figure id="lesson-sebas">
-      <video controls playsinline preload="metadata" src="media/real_teach_ode.mp4"></video>
-      <figcaption><b>Sebas takes a lesson</b><span>Ode to Joy, 16 Nov.</span></figcaption>
-    </figure>
-  </div>
-
   <h2 id="studio">The studio</h2>
   <p class="sub">One browser window for everything: pick a song, search a plan with a time estimate, play it on one or two hands, or give a lesson. It also runs from a laptop or phone next to the piano.</p>
   <div class="grid shots">
@@ -334,25 +412,6 @@
     </figure>
   </div>
 
-  <h2 id="deck">Pitch deck</h2>
-  <p class="sub">The four-minute pitch that won the Elderly and Rehabilitation track: music as the way into care homes.</p>
-  <div class="deck">
-    <a class="slide" href="https://claude.ai/artifact/BqkWh4L3P11TKhmxW5NCEM">
-      <small>Wuji Quartet · Leukerbad Robotics Carnival Hack · Track 4</small>
-      <b>Helga's song</b>
-      <span>The song an 84-year-old resident hummed whenever it came on. Open the slides ↗</span>
-    </a>
-    <div class="card">
-      <h3>The story in four lines</h3>
-      <ul class="facts" style="margin-top: 8px">
-        <li>Carers are missing: 115,000 care posts are unfilled in Germany today (German Nursing Council, 2025).</li>
-        <li>Humanoid robots could help, but to residents they can feel scary. A robot that plays the songs they know becomes familiar.</li>
-        <li>The same hand can guide a patient's hand: music-supported therapy improves hand function after a stroke.</li>
-        <li>Start with a hand that plays. Grow into a humanoid that leads music sessions.</li>
-      </ul>
-    </div>
-  </div>
-
   <h2 id="photos">Photos</h2>
   <p class="sub">From the weekend in Leukerbad: mountains, robots and one upright piano.</p>
   <div class="photos">
@@ -378,25 +437,25 @@
       <img src="team/simon.jpg" alt="Simon">
       <h3>Simon Kruelle</h3>
       <p>Idea, simulation and optimisation, studio</p>
-      <div class="links"><a href="https://github.com/simonkruelle">GitHub</a></div>
+      <div class="links"><a href="https://www.linkedin.com/in/simon-kr%C3%BClle-331a1a272/">LinkedIn</a><a href="https://github.com/simonkruelle">GitHub</a></div>
     </div>
     <div class="member">
       <img src="team/henry.jpg" alt="Henry">
       <h3>Henry Hehl</h3>
       <p>Team management, robot arms, pitch deck</p>
-      <div class="links"><a href="https://github.com/henryhehl">GitHub</a></div>
+      <div class="links"><a href="https://www.linkedin.com/in/henry-hehl/">LinkedIn</a><a href="https://github.com/henryhehl">GitHub</a></div>
     </div>
     <div class="member">
       <img src="team/sima.jpg" alt="Sima">
       <h3>Sima Smadi</h3>
       <p>Team management, pitch deck, presentation</p>
-      <div class="links"><a href="https://github.com/simasmadi">GitHub</a></div>
+      <div class="links"><a href="https://www.linkedin.com/in/sima-smadi/">LinkedIn</a><a href="https://github.com/simasmadi">GitHub</a></div>
     </div>
     <div class="member">
       <img src="team/sebas.jpg" alt="Sebas">
       <h3>Sebastian Serna</h3>
       <p>RobCo robot arms, sim-to-real, webcam tracking</p>
-      <div class="links"><a href="https://github.com/sebastianserna30">GitHub</a></div>
+      <div class="links"><a href="https://www.linkedin.com/in/sebastian-serna/">LinkedIn</a><a href="https://github.com/sebastianserna30">GitHub</a></div>
     </div>
   </div>
 
