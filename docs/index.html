@@ -343,7 +343,7 @@
   <h2 id="what">Three things it does</h2>
   <p class="sub">Why a piano: it grades dexterity by itself. Every note is right or wrong, early or late.</p>
   <div class="grid3">
-    <a class="card lift" href="#how"><p class="num">1 · Search ↓</p><h3>SBTO finds the motion</h3><p>From the notes of any MIDI file, or from a recorded pianist. No teleoperation, no demonstration on the robot, no training run.</p><p class="n">About 20 s per hand</p></a>
+    <a class="card lift" href="#how"><p class="num">1 · Search ↓</p><h3>SBTO finds the motion</h3><p>From the notes of any MIDI file, or from a recorded pianist. No teleoperation, no demonstration on the robot, no training run.</p><p class="n">About 20 s per hand, after one full search</p></a>
     <a class="card lift" href="#real"><p class="num">2 · Play ↓</p><h3>One or two real hands play it</h3><p>At full speed, in step, on a real upright piano.</p><p class="n">5 pieces with both hands</p></a>
     <a class="card lift" href="#teach"><p class="num">3 · Teach ↓</p><h3>The robot hand guides your hand</h3><p>It rests on your hand and presses your fingers through the piece, phrase by phrase.</p><p class="n">Down to 0.3 A finger current in a lesson</p></a>
   </div>
@@ -409,8 +409,8 @@
   <h2 id="how">How it works: SBTO</h2>
   <p class="sub full">How does a robot hand play a song it has never played? Nobody records the motion and nothing is trained: a computer finds the motion by trying.</p>
   <div class="grid3">
-    <div class="card"><p class="num">The problem</p><h3>The notes don't say how</h3><p>A song only says which key and when. It doesn't say how 20 finger joints should move to put each fingertip there on time, on a piano that never stands exactly where we think it does.</p></div>
-    <div class="card"><p class="num">The trick</p><h3>Try, keep the best, repeat</h3><p>Guess a motion. Play 48 slightly different copies of it in a simulator. Keep the 8 that play best and guess again from them. Six rounds, then on to the next half second of music.</p></div>
+    <div class="card"><p class="num">The problem</p><h3>The notes don't say how</h3><p>A song only says which key and when. It doesn't say how 20 finger joints should move to put each fingertip there on time, on a piano that never stands exactly where we think it does. And once it plays, the hand can't look or correct itself.</p></div>
+    <div class="card"><p class="num">The trick</p><h3>Try, keep the best, repeat</h3><p>Guess a motion. Play 48 slightly different copies of it in a simulator, each on five pianos that stand a little differently. Keep the 8 that play best across all five and guess again around them. Six rounds, then on to the next half second of music.</p></div>
     <div class="card"><p class="num">No training</p><h3>One performance in, one motion out</h3><p>No neural network, and nobody moves the robot to show it. The method is SBTO (sampling-based trajectory optimisation) from the <a href="https://www.ce.cit.tum.de/en/aipd/">ATARI Lab</a> at TU Munich (<a href="https://arxiv.org/abs/2602.06827">paper</a>). The piano version is ours, written that weekend.</p></div>
   </div>
   <ol class="flow" aria-label="From notes to a plan the hand can play">
@@ -437,17 +437,17 @@
       <button type="button" class="pill ghost" data-act="reset">↺ New guesses</button>
       <span class="readout" aria-live="polite"></span>
     </div>
-    <p class="small">Press ▶ Hear it before the search and after it: the hand plays your keys in the order you picked them, or the start of Ode to Joy. You can also drag a fingertip away and watch it find its way back. The rule is the one our real search uses: 48 tries, the 8 best kept, the new spread 60 % from the kept tries and 40 % from the old one. Here a try is a dot and the score is how near the middle of the key it lands on each piano; in the real search a try is a whole simulated hand.</p>
+    <p class="small">Press ▶ Hear it before the search and after it: the hand plays your keys in the order you picked them, or the start of Ode to Joy. You can also drag a fingertip away and watch it find its way back. The rule is the one our real search uses (the cross-entropy method): 48 tries, the 8 best kept, the new spread (standard deviation) 60 % from the kept tries and 40 % from the old one. Here a try is a dot and the score is how near the middle of the key it lands on each piano; in the real search a try is a whole simulated hand.</p>
   </div>
   <div class="card realnums">
     <h3>The real search, in numbers</h3>
     <ul class="facts">
-      <li><b>Five numbers per note,</b> not two: when the key goes down, when it comes up, how deep, and a small shift sideways and forward.</li>
-      <li><b>Every try is a simulated hand</b> in MuJoCo, played on five pianos: softer and stiffer finger servos, the mount up to 2 mm and 1.5° off.</li>
-      <li><b>One score:</b> notes missed, notes early or late, wrong keys.</li>
+      <li><b>Five numbers per note</b> (the game uses two): when the key goes down, when it comes up, how deep, and a small shift sideways and forward.</li>
+      <li><b>Every try is a simulated hand</b> in MuJoCo, a physics simulator with contact, played on five pianos: finger motors a bit softer or stiffer, the hand's mount up to 2 mm and 1.5° off.</li>
+      <li><b>One score per try:</b> penalties for notes missed, early or late, and wrong keys, averaged over the five pianos.</li>
       <li><b>48 tries, 8 kept, six rounds</b> per half second of music, then on to the next. 15 to 19 minutes per piece on 10 CPU cores.</li>
       <li><b>Out comes one plan:</b> 20 joint angles per hand, 1,000 times a second. The hand plays it without feedback.</li>
-      <li><b>Reuse:</b> a new tune takes the per-finger stroke settings the search found on Ode to Joy. No search, about 20 s.</li>
+      <li><b>Reuse:</b> a new tune needs no new search. It starts from what the search found on Ode to Joy, finger by finger (each finger's typical timing and depth): about 20 s per hand.</li>
       <li><b>In simulation:</b> all 62 notes of Ode to Joy on all ten test pianos.</li>
     </ul>
   </div>
@@ -477,7 +477,7 @@
   </div>
 
   <h3 id="beyond" class="part">Beyond the piano: human motion in, robot motion out</h3>
-  <p class="sub">The search does not know what a piano is. It needs three things: what a human did, a simulator, and a score. That makes it a way to retarget human motion in general, not only to play notes.</p>
+  <p class="sub">The search does not know what a piano is. It needs three things: what a human did, a simulator, and a score. That makes it a way to turn human motion into robot motion in general (retargeting), not only to play notes.</p>
   <div class="grid3">
     <div class="card"><p class="num">A humanoid at the piano</p><h3>The whole player, not two hands</h3><p>Record a person sitting at the piano in 3D, and the same search can fit a humanoid's body, arms and hands to that recording.</p></div>
     <div class="card"><p class="num">Holding, not only pressing</p><h3>Objects in the hand</h3><p>Swap the notes for a recording of hands and the object they hold. The search then finds how a robot arm and hand move that object the way the person did. This is the lab's <a href="https://arxiv.org/abs/2602.06827">DynaRetarget</a> and Simon's thesis.</p></div>
