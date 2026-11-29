@@ -36,6 +36,13 @@
   figure { margin: 0; background: var(--card); border-radius: 18px; overflow: hidden; }
   video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
   .hero video { aspect-ratio: 2 / 1; }
+  .armclip { display: grid; grid-template-columns: minmax(0, 300px) 1fr; align-items: center; margin: 0 0 20px; max-width: 800px; }
+  .armclip video { aspect-ratio: 9 / 16; }
+  .armclip figcaption { padding: 22px 28px; }
+  .armclip figcaption b { font-size: 21px; margin-bottom: 6px; }
+  .armclip figcaption span { font-size: 16px; max-width: 48ch; }
+  .armclip figcaption span + span { margin-top: 10px; }
+  @media (max-width: 640px) { .armclip { grid-template-columns: 1fr; } .armclip video { max-height: 70vh; } .armclip figcaption { padding: 14px 18px 16px; } }
   figure img { display: block; width: 100%; height: auto; }
   figcaption { padding: 14px 18px 16px; }
   figcaption b { display: block; font-size: 17px; }
@@ -140,7 +147,12 @@
     <figure><img src="setup.png" alt="Mount: flange 6 cm above the white keys, 12 cm in front of the keys, level"><figcaption><b>Where the hand sits</b><span>Level, 6 cm above the white keys. The wrist does not move.</span></figcaption></figure>
   </div>
   <h3 id="wrist" style="font-size: 24px; margin: 44px 0 6px">Next: the arm moves the wrist</h3>
-  <p class="sub">The search does not care which joints it moves. This weekend the wrists stayed in place, so each hand reaches five neighbouring keys. Add the joints of the arm the hand is mounted on, and the wrist becomes part of the same search: the whole keyboard instead of five keys per hand. In the lab's version, SBTO already plans a robot arm and a hand together. In our simulation it already plays with a moving wrist:</p>
+  <p class="sub">The search does not care which joints it moves. For the pieces above the wrists stayed in place, so each hand reaches five neighbouring keys. Add the joints of the arm the hand is mounted on, and the wrist becomes part of the same search: the whole keyboard instead of five keys per hand. In the lab's version, SBTO already plans a robot arm and a hand together.</p>
+  <figure class="armclip" id="arm">
+    <video controls playsinline preload="metadata" poster="media/real_arm_stille_nacht.jpg" src="media/real_arm_stille_nacht.mp4"></video>
+    <figcaption><b>First test on a real arm: Stille Nacht</b><span>One hand on a RobCo robot arm plays Silent Night, and the arm moves the hand along the keyboard.</span><span>A first test at the end of the weekend: one hand, slow on purpose. It shows where this goes next.</span></figcaption>
+  </figure>
+  <p class="sub">In simulation the moving wrist already plays at full speed:</p>
   <div class="grid">
     <figure>
       <video controls playsinline preload="metadata" src="media/furelise_plan.mp4"></video>
