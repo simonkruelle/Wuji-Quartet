@@ -3,59 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wuji Quartet</title>
+<title>Wuji Quartet · two robot hands play the piano</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Wuji Quartet">
+<meta property="og:description" content="Two robot hands play the piano, and teach it to your fingers. Category winner, Elderly and Rehabilitation, Leukerbad Robotics Carnival '26.">
 <meta property="og:image" content="https://simonkruelle.github.io/Wuji-Quartet/social_preview.png">
-<meta name="description" content="Two robot hands play the piano, and teach it to your fingers. Videos with sound.">
+<meta name="description" content="Two robot hands play the piano, and teach it to your fingers. Videos with sound, how it works, the studio, the pitch deck and the team.">
 <style>
-  :root { --bg: #f5f5f7; --card: #ffffff; --ink: #1d1d1f; --ink2: #5e6168; --rule: #d9dadf; --gold: #9a6f00; }
+  :root { --bg: #f5f5f7; --card: #ffffff; --ink: #1d1d1f; --ink2: #5e6168; --rule: #d9dadf; --gold: #9a6f00; --chip: #ececf0; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #111214; --card: #1c1d20; --ink: #f2f2f4; --ink2: #9a9da4; --rule: #303237; --gold: #e8b856; }
+    :root { --bg: #111214; --card: #1c1d20; --ink: #f2f2f4; --ink2: #9a9da4; --rule: #303237; --gold: #e8b856; --chip: #26272b; }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
-  main { max-width: 1120px; margin: 0 auto; padding: 56px 16px 72px; }
-  .eyebrow { color: var(--gold); font-weight: 600; font-size: 15px; margin: 0 0 10px; }
+  a { color: var(--gold); }
+  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  nav div { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 4px 18px; overflow-x: auto; white-space: nowrap; font-size: 15px; }
+  nav a { color: var(--ink2); text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  nav .brand { color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: 8px; margin-right: 6px; }
+  nav .brand img { width: 22px; height: 22px; }
+  nav .grow { flex: 1; }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 16px 72px; }
   h1 { font-size: clamp(38px, 7vw, 72px); line-height: 1.03; letter-spacing: -0.03em; margin: 0 0 14px; text-wrap: balance; }
-  .lead { font-size: clamp(19px, 2.3vw, 24px); line-height: 1.4; color: var(--ink2); max-width: 44ch; margin: 0 0 28px; }
-  h2 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.1; letter-spacing: -0.02em; margin: 64px 0 6px; }
-  .sub { color: var(--ink2); margin: 0 0 20px; max-width: 62ch; }
+  .lead { font-size: clamp(19px, 2.3vw, 24px); line-height: 1.4; color: var(--ink2); max-width: 46ch; margin: 0 0 22px; }
+  h2 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.1; letter-spacing: -0.02em; margin: 72px 0 6px; }
+  h3 { font-size: 19px; margin: 0 0 4px; }
+  .sub { color: var(--ink2); margin: 0 0 20px; max-width: 64ch; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
   figure { margin: 0; background: var(--card); border-radius: 18px; overflow: hidden; }
   video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
   .hero video { aspect-ratio: 2 / 1; }
+  figure img { display: block; width: 100%; height: auto; }
   figcaption { padding: 14px 18px 16px; }
   figcaption b { display: block; font-size: 17px; }
   figcaption span { color: var(--ink2); font-size: 15px; line-height: 1.4; display: block; }
-  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--ink2); font-size: 15px; line-height: 1.7; }
-  a { color: var(--gold); }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand img { width: 28px; height: 28px; }
   .award { display: flex; align-items: center; gap: 16px; background: var(--card); border-radius: 18px; padding: 12px 18px 12px 12px; margin: 0 0 32px; width: fit-content; max-width: 100%; }
   .award img { width: 72px; height: 72px; border-radius: 10px; flex: none; }
   .award p { margin: 0; font-size: 16px; line-height: 1.4; }
   .award b { display: block; }
   .award span { color: var(--ink2); font-size: 14px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn.ghost { background: var(--chip); color: var(--ink); }
+  .card { background: var(--card); border-radius: 18px; padding: 20px 22px; }
+  .card p { margin: 0; color: var(--ink2); font-size: 16px; }
+  .card .n { color: var(--ink); font-weight: 700; margin-top: 10px; }
+  .num { color: var(--gold); font-weight: 700; font-size: 15px; margin: 0 0 6px; }
+  ol.steps { list-style: none; counter-reset: s; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+  ol.steps li { counter-increment: s; background: var(--card); border-radius: 16px; padding: 16px 18px; font-size: 15px; color: var(--ink2); line-height: 1.45; }
+  ol.steps li::before { content: counter(s); display: block; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+  ol.steps b { color: var(--ink); display: block; font-size: 16px; }
+  .wide { background: #fff; border-radius: 18px; padding: 14px; margin: 0 0 16px; }
+  .wide img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  ul.facts { margin: 18px 0 0; padding-left: 20px; color: var(--ink2); max-width: 78ch; }
+  ul.facts b { color: var(--ink); }
+  .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; }
+  .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; }
+  .member { background: var(--card); border-radius: 18px; padding: 22px 18px; text-align: center; }
+  .member img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 14px; }
+  .member p { margin: 4px 0 10px; color: var(--ink2); font-size: 15px; line-height: 1.4; }
+  .member .links { font-size: 15px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: stretch; }
+  .slide { background: #0e0e10; color: #fafafa; border-radius: 18px; padding: 32px 30px; display: flex; flex-direction: column; justify-content: center; min-height: 250px; text-decoration: none; }
+  .slide small { color: #e8b856; font-weight: 600; font-size: 14px; }
+  .slide b { font-size: clamp(34px, 5vw, 52px); letter-spacing: -0.02em; line-height: 1.05; margin: 10px 0; }
+  .slide span { color: #a3a3a3; font-size: 17px; }
+  ul.links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+  ul.links a { display: block; background: var(--card); border-radius: 16px; padding: 16px 18px; text-decoration: none; color: var(--ink); font-weight: 600; }
+  ul.links span { display: block; color: var(--ink2); font-weight: 400; font-size: 15px; margin-top: 2px; }
+  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--ink2); font-size: 15px; line-height: 1.7; }
 </style>
 </head>
 <body>
-<main>
+<nav><div>
+  <a class="brand" href="#top"><img src="logo.svg" alt="">Wuji Quartet</a>
+  <a href="#teach">Teach</a>
+  <a href="#real">Real hands</a>
+  <a href="#how">How it works</a>
+  <a href="#studio">Studio</a>
+  <a href="#sim">Simulation</a>
+  <a href="#deck">Pitch deck</a>
+  <a href="#team">Team</a>
+  <span class="grow"></span>
+  <a href="https://github.com/simonkruelle/Wuji-Quartet">GitHub ↗</a>
+</div></nav>
+<main id="top">
 
   <div class="award">
     <img src="media/leukerbad_robotics_carnival_26.jpg" alt="Leukerbad Robotics Carnival '26 logo">
     <p><b>🏆 Category winner: Elderly and Rehabilitation · 🥉 3rd place overall</b><span>Leukerbad Robotics Carnival '26 · Hackathon, 14 to 16 Nov 2026</span></p>
   </div>
-  <p class="eyebrow brand"><img src="logo.svg" alt="">Wuji Quartet</p>
   <h1>Two robot hands play the piano, and teach it to your fingers.</h1>
-  <p class="lead">A MIDI file in. The finger plan is found in simulation and played on a real piano. Every video here has sound.</p>
+  <p class="lead">A MIDI file in. The finger plan is found in simulation and played on a real piano. Built in one weekend by four people. Every video here has sound.</p>
+  <div class="buttons">
+    <a class="btn" href="#deck">Pitch deck</a>
+    <a class="btn ghost" href="https://github.com/simonkruelle/Wuji-Quartet">Code on GitHub</a>
+    <a class="btn ghost" href="https://github.com/simonkruelle/Wuji-Quartet#readme">Read the README</a>
+  </div>
 
   <figure class="hero" id="ode">
     <video controls playsinline preload="metadata" poster="media/real_ode_two_hands.jpg" src="media/real_ode_two_hands.mp4"></video>
     <figcaption><b>Ode to Joy, both real hands</b><span>15 Nov. Melody right, accompaniment left. The wrists stay where they are; every finger motion comes from the plan.</span></figcaption>
   </figure>
 
+  <h2 id="what">Three things it does</h2>
+  <p class="sub">Why a piano: it grades dexterity by itself. Every note is right or wrong, early or late.</p>
+  <div class="grid3">
+    <div class="card"><p class="num">1 · Retarget</p><h3>Any MIDI file becomes a finger plan</h3><p>No teleoperation, no demonstration on the robot, no training run.</p><p class="n">About 20 s per hand</p></div>
+    <div class="card"><p class="num">2 · Play</p><h3>One or two real hands play it</h3><p>At full speed, in step, on a real upright piano.</p><p class="n">5 pieces with both hands</p></div>
+    <div class="card"><p class="num">3 · Teach</p><h3>The robot hand guides your hand</h3><p>It rests on your hand and presses your fingers through the piece, phrase by phrase.</p><p class="n">Down to 0.3 A finger current in a lesson</p></div>
+  </div>
+
   <h2 id="teach">Teach</h2>
-  <p class="sub">The robot hand lies on your hand and presses your fingers through the piece, phrase by phrase.</p>
+  <p class="sub">The plan that moves the robot's fingers can move yours. This is our pitch for care homes and rehabilitation: a robot that plays the songs residents know becomes familiar, and the same hand can guide a patient's hand.</p>
   <div class="grid">
     <figure id="lesson">
       <video controls playsinline preload="metadata" src="media/real_teach.mp4"></video>
@@ -68,17 +132,48 @@
   </div>
 
   <h2 id="real">On the real hands</h2>
-  <p class="sub">Two Wuji Hand 2 on an upright piano, full speed.</p>
+  <p class="sub">Two Wuji Hand 2 on an upright piano, full speed. Ode to Joy is at the top of the page.</p>
   <div class="grid">
     <figure id="jingle">
       <video controls playsinline preload="metadata" poster="media/real_jingle_two_hands.jpg" src="media/real_jingle_two_hands.mp4"></video>
-      <figcaption><b>Jingle Bells, both real hands</b><span>15 Nov.</span></figcaption>
+      <figcaption><b>Jingle Bells, both real hands</b><span>15 Nov. Melody right, accompaniment left.</span></figcaption>
     </figure>
-    <figure id="ode-again">
-      <video controls playsinline preload="metadata" poster="media/real_ode_two_hands.jpg" src="media/real_ode_two_hands.mp4"></video>
-      <figcaption><b>Ode to Joy, both real hands</b><span>15 Nov.</span></figcaption>
+    <figure id="korobeiniki">
+      <video controls playsinline preload="metadata" poster="media/real_korobeiniki_two_hands.jpg" src="media/real_korobeiniki_two_hands.mp4"></video>
+      <figcaption><b>Korobeiniki, both real hands</b><span>15 Nov. The Russian folk song many know from Tetris.</span></figcaption>
     </figure>
   </div>
+
+  <h2 id="how">How it works</h2>
+  <p class="sub"><b>Guess a motion, try noisy copies of it in a simulator, keep the best, move the guess toward them. Repeat.</b> No gradients, nothing learned, no demonstration on the robot. The method is SBTO, sampling-based trajectory optimisation, developed at the <a href="https://www.ce.cit.tum.de/en/aipd/">ATARI Lab</a> of TU Munich (<a href="https://arxiv.org/abs/2602.06827">paper</a>). The piano version here is our own, written for this weekend.</p>
+  <div class="wide"><img src="pipeline.png" alt="Pipeline: notes, fingering, first plan, optimise, plan file"></div>
+  <ol class="steps">
+    <li><b>A guess with a spread</b>Five numbers per note: when the key goes down, when it comes up, how deep, and a small shift sideways and forward.</li>
+    <li><b>Draw 48 tries</b>Random copies of the guess, inside that spread.</li>
+    <li><b>Simulate each</b>MuJoCo plays every try on five pianos: softer and stiffer finger servos, the mount up to 2 mm and 1.5° off.</li>
+    <li><b>Score each</b>One number: notes missed, notes early or late, wrong keys.</li>
+    <li><b>Keep the 8 best</b>The guess moves to their average. Six rounds, then on to the next half second of music.</li>
+  </ol>
+  <ul class="facts">
+    <li><b>Reuse:</b> a new tune takes the per-finger stroke settings the search found on Ode to Joy. No search, about 20 s.</li>
+    <li><b>Out comes one plan:</b> 20 joint angles per hand, 1,000 times a second. The hand plays it without feedback.</li>
+    <li><b>In simulation:</b> all 62 notes of Ode to Joy on all ten test pianos.</li>
+  </ul>
+  <div class="grid" style="margin-top: 20px">
+    <figure><img src="hand.png" alt="Wuji Hand 2.2: 20 joints, 1 kHz control, 800 g, 12 V"><figcaption><b>Wuji Hand 2.2</b><span>20 joints, controlled 1,000 times a second.</span></figcaption></figure>
+    <figure><img src="setup.png" alt="Mount: flange 6 cm above the white keys, 12 cm in front of the keys, level"><figcaption><b>Where the hand sits</b><span>Level, 6 cm above the white keys. The wrist does not move.</span></figcaption></figure>
+  </div>
+  <p class="sub" style="margin-top: 18px">The full method, with every number: <a href="https://github.com/simonkruelle/Wuji-Quartet#how-it-works-sbto">How it works, in the README</a>.</p>
+
+  <h2 id="studio">The studio</h2>
+  <p class="sub">One browser window for everything: pick a song, search a plan with a time estimate, play it on one or two hands, or give a lesson. It also runs from a laptop or phone next to the piano.</p>
+  <div class="grid">
+    <figure><img src="studio/library.png" alt="The studio's library: pieces on the left, the selected piece with its notes and its plans on the right" loading="lazy"><figcaption><b>Library</b><span>Our pieces, 14 Christmas songs, 153 recorded piano performances, and your own MIDI files.</span></figcaption></figure>
+    <figure><img src="studio/retarget.png" alt="Retarget: piece, hand, how detailed the search is, and the time it will take" loading="lazy"><figcaption><b>Retarget</b><span>The search, for one hand or both, with the time it will take before you start.</span></figcaption></figure>
+    <figure><img src="studio/play.png" alt="Play: two hands, notes falling onto the keyboard in step with the hands" loading="lazy"><figcaption><b>Play and Teach</b><span>Notes fall onto the keyboard in step with the hands. Stop is always in the top bar.</span></figcaption></figure>
+    <figure><img src="studio/view3d.png" alt="The studio's 3D view: the recorded pianist's hands, faint, and the simulated robot hand on one keyboard" loading="lazy"><figcaption><b>3D view</b><span>The recorded pianist, faint, and the robot plan made from it, on one keyboard and one clock.</span></figcaption></figure>
+  </div>
+  <p class="sub" style="margin-top: 18px">Guide: <a href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/STUDIO.md">docs/STUDIO.md</a>.</p>
 
   <h2 id="sim">In simulation</h2>
   <p class="sub">Where every plan is found and rehearsed. The sound is synthesised from the keys the simulation pressed, wrong notes included.</p>
@@ -117,11 +212,80 @@
     </figure>
   </div>
 
+  <h2 id="deck">Pitch deck</h2>
+  <p class="sub">The four-minute pitch that won the Elderly and Rehabilitation track: music as the way into care homes.</p>
+  <div class="deck">
+    <a class="slide" href="https://claude.ai/artifact/BqkWh4L3P11TKhmxW5NCEM">
+      <small>Wuji Quartet · Leukerbad Robotics Carnival Hack · Track 4</small>
+      <b>Helga's song</b>
+      <span>The song an 84-year-old resident hummed whenever it came on. Open the slides ↗</span>
+    </a>
+    <div class="card">
+      <h3>The story in four lines</h3>
+      <ul class="facts" style="margin-top: 8px">
+        <li>Carers are missing: 115,000 care posts are unfilled in Germany today (German Nursing Council, 2025).</li>
+        <li>Humanoid robots could help, but to residents they can feel scary. A robot that plays the songs they know becomes familiar.</li>
+        <li>The same hand can guide a patient's hand: music-supported therapy improves hand function after a stroke.</li>
+        <li>Start with a hand that plays. Grow into a humanoid that leads music sessions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="photos">Photos</h2>
+  <p class="sub">From the weekend in Leukerbad.</p>
+  <div class="photos">
+    <img src="media/real_ode_two_hands.jpg" alt="Two Wuji robot hands in black gloves on an upright piano, seen from above" loading="lazy">
+    <img src="photos/lesson.jpg" alt="Sebas at the piano with the robot hand resting on his hand" loading="lazy">
+    <img src="photos/arm_at_piano.jpg" alt="A Wuji hand in a black glove, mounted on a robot arm, at the upright piano" loading="lazy">
+    <img src="photos/lesson_close.jpg" alt="The gloved robot hand lying on a person's hand on the piano keys" loading="lazy">
+    <img src="photos/camera.jpg" alt="A laptop webcam tracking a raised hand while the robot hand copies it" loading="lazy">
+    <img src="media/real_korobeiniki_two_hands.jpg" alt="Both robot hands playing Korobeiniki" loading="lazy">
+  </div>
+
+  <h2 id="team">Team</h2>
+  <p class="sub">Four players, one quartet.</p>
+  <div class="team">
+    <div class="member">
+      <img src="team/simon.jpg" alt="Simon">
+      <h3>Simon Kruelle</h3>
+      <p>Idea, simulation and optimisation, studio</p>
+      <div class="links"><a href="https://github.com/simonkruelle">GitHub</a></div>
+    </div>
+    <div class="member">
+      <img src="team/henry.jpg" alt="Henry">
+      <h3>Henry Hehl</h3>
+      <p>Team management, robot arms, pitch deck</p>
+      <div class="links"><a href="https://github.com/henryhehl">GitHub</a></div>
+    </div>
+    <div class="member">
+      <img src="team/sima.jpg" alt="Sima">
+      <h3>Sima Smadi</h3>
+      <p>Team management, pitch deck, presentation</p>
+      <div class="links"><a href="https://github.com/simasmadi">GitHub</a></div>
+    </div>
+    <div class="member">
+      <img src="team/sebas.jpg" alt="Sebas">
+      <h3>Sebastian Serna</h3>
+      <p>RobCo robot arms, sim-to-real, webcam tracking</p>
+      <div class="links"><a href="https://github.com/sebastianserna30">GitHub</a></div>
+    </div>
+  </div>
+
+  <h2 id="more">Code and documentation</h2>
+  <p class="sub">Everything is open: the code, the plans the hands played, and how to run it.</p>
+  <ul class="links">
+    <li><a href="https://github.com/simonkruelle/Wuji-Quartet#readme">README<span>What it does, results, how it works, how to run it.</span></a></li>
+    <li><a href="https://github.com/simonkruelle/Wuji-Quartet#how-it-works-sbto">Method: SBTO<span>The search, step by step, and how it differs from the lab's version.</span></a></li>
+    <li><a href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/STUDIO.md">Studio guide<span>Every page of the browser app.</span></a></li>
+    <li><a href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/RUNBOOK.md">Runbook<span>First power-on to a full piece on the real hand, step by step.</span></a></li>
+    <li><a href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/RDK_X5_SETUP.md">Robot computer setup<span>The RDK X5 board that drives the hands.</span></a></li>
+    <li><a href="https://github.com/simonkruelle/Wuji-Quartet#plans-in-this-repo">Plans<span>Every plan in the repo, with its notes hit in simulation.</span></a></li>
+  </ul>
+
   <footer>
-    Code, results and how it works: <a href="https://github.com/simonkruelle/Wuji-Quartet">github.com/simonkruelle/Wuji-Quartet</a><br>
-    Search method: SBTO, developed at the <a href="https://www.ce.cit.tum.de/en/aipd/">ATARI Lab</a>, TU Munich.<br>
-    Pitch deck: <a href="https://claude.ai/artifact/BqkWh4L3P11TKhmxW5NCEM">the winning presentation</a>.<br>
-    Simon, Henry, Sima, Sebas.
+    Wuji Quartet: Simon, Henry, Sima, Sebas · Leukerbad Robotics Carnival '26.<br>
+    Search method: SBTO, developed at the <a href="https://www.ce.cit.tum.de/en/aipd/">ATARI Lab</a>, TU Munich. Recorded pianist: the <a href="https://huggingface.co/datasets/rcwang/for_elise">FürElise dataset</a> (CC BY-NC 4.0).<br>
+    Code and results: <a href="https://github.com/simonkruelle/Wuji-Quartet">github.com/simonkruelle/Wuji-Quartet</a>
   </footer>
 
 </main>
