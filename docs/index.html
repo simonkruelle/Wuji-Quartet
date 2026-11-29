@@ -60,8 +60,10 @@
   .wide img { display: block; width: 100%; height: auto; border-radius: 8px; }
   ul.facts { margin: 18px 0 0; padding-left: 20px; color: var(--ink2); max-width: 78ch; }
   ul.facts b { color: var(--ink); }
-  .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
-  .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; }
+  .photos { columns: 3 280px; column-gap: 12px; }
+  .photos img { width: 100%; height: auto; border-radius: 14px; display: block; margin: 0 0 12px; break-inside: avoid; }
+  .teamphoto { margin: 0 0 16px; }
+  .teamphoto img { aspect-ratio: auto; }
   .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; }
   .member { background: var(--card); border-radius: 18px; padding: 22px 18px; text-align: center; }
   .member img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 14px; }
@@ -148,6 +150,14 @@
       <video controls playsinline preload="metadata" src="media/k265_pianist_robot_overlay.mp4"></video>
       <figcaption><b>Following a pianist's wrist</b><span>Mozart K.265. The recorded pianist's hands, see-through, over the robot plan made from their notes and wrist path. 75 / 80 notes.</span></figcaption>
     </figure>
+  </div>
+
+  <h3 id="beyond" style="font-size: 24px; margin: 44px 0 6px">Beyond the piano: human motion in, robot motion out</h3>
+  <p class="sub">The search does not know what a piano is. It needs three things: what a human did, a simulator, and a score. That makes it a way to retarget human motion in general, not only to play notes.</p>
+  <div class="grid3">
+    <div class="card"><p class="num">A humanoid at the piano</p><h3>The whole player, not two hands</h3><p>Record a person sitting at the piano in 3D, and the same search can fit a humanoid's body, arms and hands to that recording.</p></div>
+    <div class="card"><p class="num">Holding, not only pressing</p><h3>Objects in the hand</h3><p>Swap the notes for a recording of hands and the object they hold. The search then finds how a robot arm and hand move that object the way the person did. This is the lab's <a href="https://arxiv.org/abs/2602.06827">DynaRetarget</a> and Simon's thesis.</p></div>
+    <div class="card"><p class="num">Another score</p><h3>Any task a simulator can grade</h3><p>Strings, valves, drum pads: change the simulator model and the score, keep the search.</p></div>
   </div>
 
   <p class="sub" style="margin-top: 18px">The full method, with every number: <a href="https://github.com/simonkruelle/Wuji-Quartet#how-it-works-sbto">How it works, in the README</a>.</p>
@@ -239,16 +249,21 @@
   <h2 id="photos">Photos</h2>
   <p class="sub">From the weekend in Leukerbad.</p>
   <div class="photos">
-    <img src="media/real_ode_two_hands.jpg" alt="Two Wuji robot hands in black gloves on an upright piano, seen from above" loading="lazy">
-    <img src="photos/lesson.jpg" alt="Sebas at the piano with the robot hand resting on his hand" loading="lazy">
+    <img src="photos/team_banner.jpg" alt="The four of us next to the Leukerbad Robotics Carnival '26 banner, mountains behind" loading="lazy">
+    <img src="photos/tablet_piano.jpg" alt="Trying the gloved robot hand on a tablet piano at the hackathon tables" loading="lazy">
+    <img src="photos/lesson.jpg" alt="A lesson at the upright piano with the robot hand resting on the learner's hand" loading="lazy">
+    <img src="photos/coding.jpg" alt="Coding at the hackathon tables, the robot hand next to the laptop" loading="lazy">
     <img src="photos/arm_at_piano.jpg" alt="A Wuji hand in a black glove, mounted on a robot arm, at the upright piano" loading="lazy">
-    <img src="photos/lesson_close.jpg" alt="The gloved robot hand lying on a person's hand on the piano keys" loading="lazy">
+    <img src="photos/team_evening.jpg" alt="The four of us in the evening, in pink light" loading="lazy">
+    <img src="photos/hand_in_hall.jpg" alt="The gloved robot hand held up in the hall before the pitches" loading="lazy">
+    <img src="photos/humanoid.jpg" alt="One of us holding a small humanoid robot among the robots at the carnival" loading="lazy">
     <img src="photos/camera.jpg" alt="A laptop webcam tracking a raised hand while the robot hand copies it" loading="lazy">
-    <img src="media/real_korobeiniki_two_hands.jpg" alt="Both robot hands playing Korobeiniki" loading="lazy">
+    <img src="photos/leukerbad.jpg" alt="Leukerbad: the village under the rock walls, larches in autumn colours" loading="lazy">
   </div>
 
   <h2 id="team">Team</h2>
   <p class="sub">Four players, one quartet.</p>
+  <figure class="teamphoto"><img src="photos/team.jpg" alt="The four of us in Leukerbad, the rock walls and autumn larches behind"></figure>
   <div class="team">
     <div class="member">
       <img src="team/simon.jpg" alt="Simon">
