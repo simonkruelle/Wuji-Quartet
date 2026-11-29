@@ -300,6 +300,14 @@ Not built yet.
 | **Sima** · [@simasmadi](https://github.com/simasmadi) · [LinkedIn](https://www.linkedin.com/in/sima-smadi/) | team management, pitch deck strategy, presentation |
 | **Sebas** · [@sebastianserna30](https://github.com/sebastianserna30) · [LinkedIn](https://www.linkedin.com/in/sebastian-serna/) | RobCo robot arms, sim-to-real, webcam tracking |
 
+## Acknowledgements
+
+| Thank you to | For |
+|---|---|
+| **Edelweiss Innovation & Intelligence Institute (EIII)** | the hardware support that made this project possible, and the hackathon weekend at the Leukerbad Robotics Carnival '26 |
+| **[WUJI](https://wuji.tech/)** | their support; every note is played by two Wuji Hand 2 |
+| **[RobCo](https://www.rob.co/)** | their support; a RobCo robot arm moved the hand along the keyboard in our first test with a moving wrist |
+
 ---
 
 # Use it
