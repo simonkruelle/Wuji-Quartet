@@ -302,6 +302,8 @@ Not built yet.
 
 ## Acknowledgements
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logos/eiii_white.png"><img src="docs/logos/eiii_black.png" width="260" alt="Edelweiss Innovation & Intelligence Institute (EIII)"></picture></p>
+
 | Thank you to | For |
 |---|---|
 | **Edelweiss Innovation & Intelligence Institute (EIII)** | the hardware support that made this project possible, and the hackathon weekend at the Leukerbad Robotics Carnival '26 |

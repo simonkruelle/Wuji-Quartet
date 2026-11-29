@@ -179,6 +179,13 @@
   .chalk text { font-family: "Caveat Note", "Segoe Print", "Bradley Hand", cursive; font-weight: 600; font-size: 31px; fill: currentColor; }
   .chalk path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 520px) { .chalk { width: 240px; height: 98px; top: -84px; } .slidelink .open { font-size: 14px; padding: 7px 13px; } }
+  /* Acknowledgements */
+  .ack .card { border-top: 6px solid var(--ink); }
+  .ack-main { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: center; margin: 0 0 16px; padding: 26px 28px; }
+  .ack-main img { display: block; width: 100%; height: auto; }
+  .ack-main p { font-size: 17px; line-height: 1.5; max-width: 60ch; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+  @media (max-width: 640px) { .ack-main { grid-template-columns: 1fr; gap: 18px; } .ack-main picture { max-width: 220px; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -461,10 +468,18 @@
 
   <h2 id="thanks">Acknowledgements</h2>
   <p class="sub">This project stands on other people's hardware and help. Thank you.</p>
-  <div class="grid3">
-    <div class="card"><p class="num">Hardware support</p><h3>Edelweiss Innovation &amp; Intelligence Institute (EIII)</h3><p>For the hardware support that made this project possible, and for the hackathon weekend at the Leukerbad Robotics Carnival '26.</p></div>
-    <div class="card"><p class="num">The hands</p><h3><a href="https://wuji.tech/">WUJI</a></h3><p>For their support. Every note on this page is played by two Wuji Hand 2.</p></div>
-    <div class="card"><p class="num">The arm</p><h3><a href="https://www.rob.co/">RobCo</a></h3><p>For their support. A RobCo robot arm moved the hand along the keyboard in our first test with a moving wrist.</p></div>
+  <div class="ack">
+    <div class="card ack-main">
+      <picture>
+        <source srcset="logos/eiii_white.png" media="(prefers-color-scheme: dark)">
+        <img src="logos/eiii_black.png" width="640" height="302" alt="Edelweiss Innovation &amp; Intelligence Institute (EIII)">
+      </picture>
+      <div><p class="num">Hardware support</p><p>Thank you to the <b>Edelweiss Innovation &amp; Intelligence Institute (EIII)</b> for the hardware support that made this project possible, and for the hackathon weekend at the Leukerbad Robotics Carnival '26.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><p class="num">The hands</p><h3><a href="https://wuji.tech/">WUJI</a></h3><p>For their support. Every note on this page is played by two Wuji Hand 2.</p></div>
+      <div class="card"><p class="num">The arm</p><h3><a href="https://www.rob.co/">RobCo</a></h3><p>For their support. A RobCo robot arm moved the hand along the keyboard in our first test with a moving wrist.</p></div>
+    </div>
   </div>
 
   <h2 id="more">Code and documentation</h2>
