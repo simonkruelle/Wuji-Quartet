@@ -12,8 +12,22 @@ The finger plan is found in simulation, rehearsed on five slightly different pia
 
 <br>
 
-<a href="https://simonkruelle.github.io/Wuji-Quartet/"><img src="https://img.shields.io/badge/%E2%96%B6%20%20Watch%20the%20videos-with%20sound-e8b856?style=for-the-badge&labelColor=181a20" alt="Watch the videos with sound"></a>
-&nbsp;
+<h3><a href="https://simonkruelle.github.io/Wuji-Quartet/">▶ The project page: simonkruelle.github.io/Wuji-Quartet</a></h3>
+
+<a href="https://simonkruelle.github.io/Wuji-Quartet/"><img src="docs/site_preview.jpg" width="880" alt="The Wuji Quartet project page: two robot hands play the piano, and teach it to your fingers. Click to open it."></a>
+
+**The whole project lives there:** the videos with sound, a lesson on a real hand, the winning pitch, photos and the team. Its piano keys play.
+<br>
+This repository is the code behind it.
+
+<br>
+
+<p align="center"><a href="https://simonkruelle.github.io/Wuji-Quartet/"><img src="docs/keys/00_website.png" width="9.9%" alt="Website"></a><a href="#teach-the-robot-shows-your-fingers-the-piece"><img src="docs/keys/01_teach.png" width="9.9%" alt="Teach"></a><a href="#any-song"><img src="docs/keys/02_any_song.png" width="9.9%" alt="Any song"></a><a href="#the-studio"><img src="docs/keys/03_studio.png" width="9.9%" alt="Studio"></a><a href="#how-it-works-sbto"><img src="docs/keys/04_sbto.png" width="9.9%" alt="SBTO"></a><a href="#on-the-real-hands"><img src="docs/keys/05_real_hands.png" width="9.9%" alt="Real hands"></a><a href="#in-simulation"><img src="docs/keys/06_simulation.png" width="9.9%" alt="Simulation"></a><a href="#team"><img src="docs/keys/07_team.png" width="9.9%" alt="Team"></a><a href="#use-it"><img src="docs/keys/08_run_it.png" width="9.9%" alt="Run it"></a><a href="#plans-in-this-repo"><img src="docs/keys/09_plans.png" width="9.9%" alt="Plans"></a></p>
+
+<sub><a href="https://simonkruelle.github.io/Wuji-Quartet/">Website ↗</a> · <a href="#teach-the-robot-shows-your-fingers-the-piece">Teach</a> · <a href="#any-song">Any song</a> · <a href="#the-studio">Studio</a> · <a href="#how-it-works-sbto">SBTO</a> · <a href="#on-the-real-hands">Real hands</a> · <a href="#in-simulation">Simulation</a> · <a href="#team">Team</a> · <a href="#use-it">Run it</a> · <a href="#plans-in-this-repo">Plans</a></sub>
+
+<br><br>
+
 <a href="https://claude.ai/artifact/BqkWh4L3P11TKhmxW5NCEM"><img src="https://img.shields.io/badge/%F0%9F%8E%A4%20%20The%20winning-pitch%20deck-f5f2ea?style=for-the-badge&labelColor=181a20" alt="The winning pitch deck"></a>
 
 <br><br>
@@ -287,10 +301,10 @@ Not built yet.
 
 | Who | Role |
 |---|---|
-| **Simon** · [@simonkruelle](https://github.com/simonkruelle) | idea, simulation and optimisation, studio |
-| **Henry** · [@henryhehl](https://github.com/henryhehl) | team management, robot arms, pitch deck |
-| **Sima** · [@simasmadi](https://github.com/simasmadi) | team management, pitch deck, presentation |
-| **Sebas** · [@sebastianserna30](https://github.com/sebastianserna30) | RobCo robot arms, sim-to-real, webcam tracking |
+| **Simon** · [@simonkruelle](https://github.com/simonkruelle) · [LinkedIn](https://www.linkedin.com/in/simon-kr%C3%BClle-331a1a272/) | idea, simulation and optimisation, studio |
+| **Henry** · [@henryhehl](https://github.com/henryhehl) · [LinkedIn](https://www.linkedin.com/in/henry-hehl/) | team management, robot arms, pitch deck |
+| **Sima** · [@simasmadi](https://github.com/simasmadi) · [LinkedIn](https://www.linkedin.com/in/sima-smadi/) | team management, pitch deck, presentation |
+| **Sebas** · [@sebastianserna30](https://github.com/sebastianserna30) · [LinkedIn](https://www.linkedin.com/in/sebastian-serna/) | RobCo robot arms, sim-to-real, webcam tracking |
 
 ---
 
