@@ -135,7 +135,7 @@
   .slide b { font-size: clamp(34px, 5vw, 52px); letter-spacing: -0.02em; line-height: 1.05; margin: 10px 0; }
   .slide span { color: rgba(255, 255, 255, .8); font-size: 17px; }
   ul.links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
-  ul.links a { display: block; background: var(--card); border-radius: 16px; padding: 16px 18px; text-decoration: none; color: var(--ink); font-weight: 600; box-shadow: var(--shadow); border-left: 6px solid var(--ink); }
+  ul.links a { display: block; background: var(--card); border-radius: 18px; padding: 16px 18px; color: var(--ink); font-weight: 600; box-shadow: var(--shadow); border-top: 6px solid var(--ink); }
   ul.links span { display: block; color: var(--ink2); font-weight: 400; font-size: 15px; margin-top: 2px; }
   footer { margin-top: 26px; color: var(--ink2); font-size: 15px; line-height: 1.7; }
   .endkeys { margin-top: 72px; }
@@ -175,17 +175,20 @@
   .slidelink { display: block; position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule), var(--shadow); transition: transform .2s, box-shadow .2s; }
   .slidelink img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .slidelink .open { position: absolute; right: 4%; top: 50%; background: #fff; color: #0e0e10; font-weight: 700; font-size: 16px; padding: 10px 18px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); transition: background .15s, color .15s; }
-  .slidelink:hover, .slidelink:focus-visible { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--ink), var(--shadow); outline: none; }
+  .slidelink:hover, .slidelink:focus-visible { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--ink), var(--shadow); outline: none; }
   .slidelink:hover .open, .slidelink:focus-visible .open { background: #0e0e10; color: #fff; box-shadow: 0 0 0 2px #fff, 0 6px 18px rgba(0, 0, 0, .45); }
   .chalk { position: absolute; right: 2%; top: -96px; width: 290px; height: 118px; color: var(--ink); pointer-events: none; overflow: visible; z-index: 2; }
   .chalk text { font-family: "Caveat Note", "Segoe Print", "Bradley Hand", cursive; font-weight: 600; font-size: 31px; fill: currentColor; }
   .chalk path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 520px) { .chalk { width: 240px; height: 98px; top: -84px; } .slidelink .open { font-size: 14px; padding: 7px 13px; } }
-  /* Acknowledgements: every card is a link */
+  /* Every card that is a link: same look, same lift on hover */
+  a.lift { color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  a.lift:hover, a.lift:focus-visible { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--ink), var(--shadow); outline: none; }
+  a.lift h3, a.lift b { color: var(--ink); }
   .ack .card { border-top: 6px solid var(--ink); }
-  .ack a.card { color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
-  .ack a.card:hover, .ack a.card:focus-visible { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--ink), var(--shadow); outline: none; }
-  .ack a.card h3 { color: var(--ink); }
+  .morelink { display: block; width: fit-content; max-width: 100%; margin: 18px 0 0; background: var(--card); border-radius: 18px; padding: 14px 20px; box-shadow: var(--shadow); border-top: 6px solid var(--ink); }
+  .morelink b { display: block; font-size: 16px; }
+  .morelink span { display: block; color: var(--ink2); font-size: 15px; margin-top: 2px; }
   .ack-main { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: center; margin: 0 0 16px; padding: 26px 28px; }
   .ack-main picture { display: block; }
   .ack-main img { display: block; width: 100%; height: auto; }
@@ -264,9 +267,9 @@
   <h2 id="what">Three things it does</h2>
   <p class="sub">Why a piano: it grades dexterity by itself. Every note is right or wrong, early or late.</p>
   <div class="grid3">
-    <div class="card"><p class="num">1 · Search</p><h3>SBTO finds the motion</h3><p>From the notes of any MIDI file, or from a recorded pianist. No teleoperation, no demonstration on the robot, no training run.</p><p class="n">About 20 s per hand</p></div>
-    <div class="card"><p class="num">2 · Play</p><h3>One or two real hands play it</h3><p>At full speed, in step, on a real upright piano.</p><p class="n">5 pieces with both hands</p></div>
-    <div class="card"><p class="num">3 · Teach</p><h3>The robot hand guides your hand</h3><p>It rests on your hand and presses your fingers through the piece, phrase by phrase.</p><p class="n">Down to 0.3 A finger current in a lesson</p></div>
+    <a class="card lift" href="#how"><p class="num">1 · Search ↓</p><h3>SBTO finds the motion</h3><p>From the notes of any MIDI file, or from a recorded pianist. No teleoperation, no demonstration on the robot, no training run.</p><p class="n">About 20 s per hand</p></a>
+    <a class="card lift" href="#real"><p class="num">2 · Play ↓</p><h3>One or two real hands play it</h3><p>At full speed, in step, on a real upright piano.</p><p class="n">5 pieces with both hands</p></a>
+    <a class="card lift" href="#teach"><p class="num">3 · Teach ↓</p><h3>The robot hand guides your hand</h3><p>It rests on your hand and presses your fingers through the piece, phrase by phrase.</p><p class="n">Down to 0.3 A finger current in a lesson</p></a>
   </div>
 
   <section class="feature" id="teach">
@@ -372,7 +375,7 @@
     <div class="card"><p class="num">Another score</p><h3>Any task a simulator can grade</h3><p>Strings, valves, drum pads: change the simulator model and the score, keep the search.</p></div>
   </div>
 
-  <p class="sub" style="margin-top: 18px">The full method, with every number: <a href="https://github.com/simonkruelle/Wuji-Quartet#how-it-works-sbto">How it works, in the README</a>.</p>
+  <a class="morelink lift" href="https://github.com/simonkruelle/Wuji-Quartet#how-it-works-sbto"><b>The full method, with every number ↗</b><span>How it works, in the README</span></a>
 
   <h2 id="real">On the real hands</h2>
   <p class="sub">Two Wuji Hand 2 on an upright piano, full speed. Every video on this page has sound. Korobeiniki is at the top.</p>
@@ -395,7 +398,7 @@
     <figure><img src="studio/play.png" alt="Play: two hands, notes falling onto the keyboard in step with the hands" loading="lazy"><figcaption><b>Play and Teach</b><span>Notes fall onto the keyboard in step with the hands. Stop is always in the top bar.</span></figcaption></figure>
     <figure><img src="studio/view3d.png" alt="The studio's 3D view: the recorded pianist's hands, faint, and the simulated robot hand on one keyboard" loading="lazy"><figcaption><b>3D view</b><span>The recorded pianist, faint, and the robot plan made from it, on one keyboard and one clock.</span></figcaption></figure>
   </div>
-  <p class="sub" style="margin-top: 18px">Guide: <a href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/STUDIO.md">docs/STUDIO.md</a>.</p>
+  <a class="morelink lift" href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/STUDIO.md"><b>Studio guide ↗</b><span>Every page of the browser app, in docs/STUDIO.md</span></a>
 
   <h2 id="sim">In simulation</h2>
   <p class="sub">Where every plan is found and rehearsed. The sound is synthesised from the keys the simulation pressed, wrong notes included.</p>
@@ -476,7 +479,7 @@
   <h3 id="thanks" class="part">Acknowledgements</h3>
   <p class="sub">This project stands on other people's hardware and help. Thank you.</p>
   <div class="ack">
-    <a class="card ack-main" href="https://www.eiii-ch.com/">
+    <a class="card ack-main lift" href="https://www.eiii-ch.com/">
       <picture>
         <source srcset="logos/eiii_white.png" media="(prefers-color-scheme: dark)">
         <img src="logos/eiii_black.png" width="640" height="302" alt="Edelweiss Innovation &amp; Intelligence Institute (EIII)">
@@ -484,20 +487,20 @@
       <div><h3>Hardware support: EIII ↗</h3><p>Thank you to the Edelweiss Innovation &amp; Intelligence Institute (EIII) for the hardware support that made this project possible, and for the hackathon weekend at the Leukerbad Robotics Carnival '26.</p></div>
     </a>
     <div class="grid2">
-      <a class="card" href="https://wuji.tech/"><h3>The hands: WUJI ↗</h3><p>For their support. Every note on this page is played by two Wuji Hand 2.</p></a>
-      <a class="card" href="https://www.rob.co/"><h3>The arm: RobCo ↗</h3><p>For their support. A RobCo robot arm moved the hand along the keyboard in our first test with a moving wrist.</p></a>
+      <a class="card lift" href="https://wuji.tech/"><h3>The hands: WUJI ↗</h3><p>For their support. Every note on this page is played by two Wuji Hand 2.</p></a>
+      <a class="card lift" href="https://www.rob.co/"><h3>The arm: RobCo ↗</h3><p>For their support. A RobCo robot arm moved the hand along the keyboard in our first test with a moving wrist.</p></a>
     </div>
   </div>
 
   <h2 id="more">Code and documentation</h2>
   <p class="sub">Everything is open: the code, the plans the hands played, and how to run it.</p>
   <ul class="links">
-    <li><a href="https://github.com/simonkruelle/Wuji-Quartet#readme">README<span>What it does, results, how it works, how to run it.</span></a></li>
-    <li><a href="https://github.com/simonkruelle/Wuji-Quartet#how-it-works-sbto">Method: SBTO<span>The search, step by step, and how it differs from the lab's version.</span></a></li>
-    <li><a href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/STUDIO.md">Studio guide<span>Every page of the browser app.</span></a></li>
-    <li><a href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/RUNBOOK.md">Runbook<span>First power-on to a full piece on the real hand, step by step.</span></a></li>
-    <li><a href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/RDK_X5_SETUP.md">Robot computer setup<span>The RDK X5 board that drives the hands.</span></a></li>
-    <li><a href="https://github.com/simonkruelle/Wuji-Quartet#plans-in-this-repo">Plans<span>Every plan in the repo, with its notes hit in simulation.</span></a></li>
+    <li><a class="lift" href="https://github.com/simonkruelle/Wuji-Quartet#readme">README ↗<span>What it does, results, how it works, how to run it.</span></a></li>
+    <li><a class="lift" href="https://github.com/simonkruelle/Wuji-Quartet#how-it-works-sbto">Method: SBTO ↗<span>The search, step by step, and how it differs from the lab's version.</span></a></li>
+    <li><a class="lift" href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/STUDIO.md">Studio guide ↗<span>Every page of the browser app.</span></a></li>
+    <li><a class="lift" href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/RUNBOOK.md">Runbook ↗<span>First power-on to a full piece on the real hand, step by step.</span></a></li>
+    <li><a class="lift" href="https://github.com/simonkruelle/Wuji-Quartet/blob/main/docs/RDK_X5_SETUP.md">Robot computer setup ↗<span>The RDK X5 board that drives the hands.</span></a></li>
+    <li><a class="lift" href="https://github.com/simonkruelle/Wuji-Quartet#plans-in-this-repo">Plans ↗<span>Every plan in the repo, with its notes hit in simulation.</span></a></li>
   </ul>
 
   <div class="endkeys" id="endkeys" hidden>
