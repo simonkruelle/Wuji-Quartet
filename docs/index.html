@@ -149,6 +149,10 @@
   ul.links a { display: block; background: var(--card); border-radius: 18px; padding: 16px 18px; color: var(--ink); font-weight: 600; box-shadow: var(--shadow); border-top: 6px solid var(--ink); }
   ul.links span { display: block; color: var(--ink2); font-weight: 400; font-size: 15px; margin-top: 2px; }
   footer { margin-top: 26px; color: var(--ink2); font-size: 15px; line-height: 1.7; }
+  footer .track { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  footer .views { display: inline-flex; align-items: center; gap: 7px; background: var(--chip); color: var(--ink); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 13px 3px 10px; font-size: 14px; line-height: 1.5; }
+  footer .views[hidden] { display: none; }
+  footer .views svg { width: 16px; height: 16px; flex: none; }
   .endkeys { margin-top: 72px; }
   .endkeys p { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: var(--ink2); }
   .endkeys .row { position: relative; display: flex; gap: 2px; background: #000; border-top: 6px solid #3a3b40; border-radius: 10px 10px 14px 14px; padding: 0 6px 10px; box-shadow: var(--shadow); touch-action: pan-y; user-select: none; }
@@ -649,6 +653,7 @@
     Search method: SBTO, developed at the <a href="https://www.ce.cit.tum.de/en/aipd/">ATARI Lab</a>, TU Munich. Recorded pianist: the <a href="https://huggingface.co/datasets/rcwang/for_elise">FürElise dataset</a> (CC BY-NC 4.0).<br>
     Piano sound on the keys: the <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a> by Alexander Holm (CC BY 3.0), notes cut to 3 s.<br>
     Code and results: <a href="https://github.com/simonkruelle/Wuji-Quartet">github.com/simonkruelle/Wuji-Quartet</a>
+    <p class="track"><span class="views" id="views" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b></b> visits since 1 Dec 2026</span></span><span>Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies.</span></p>
   </footer>
 
 </main>
@@ -1115,6 +1120,27 @@
   if (window.ResizeObserver) new ResizeObserver(function () { draw(); }).observe(cv); else window.addEventListener("resize", draw);
   update();
 })();
+
+/* Visit counter (GoatCounter, no cookies). It skips localhost and file:// on its own. Events: the game played, each video started. */
+(function () {
+  var GC = "https://wuji-quartet.goatcounter.com";
+  function ev(name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} }
+  var toy = document.getElementById("toy"), played = false;
+  function game() { if (!played) { played = true; ev("game-played"); } }
+  if (toy) { toy.addEventListener("pointerdown", game, true); toy.addEventListener("click", game, true); }
+  [].forEach.call(document.querySelectorAll("video"), function (v) {
+    v.addEventListener("play", function once() { v.removeEventListener("play", once); ev("video-" + (v.currentSrc || v.src).split("/").pop().replace(/\.mp4$/, "")); });
+  });
+  var box = document.getElementById("views");
+  if (!box || !window.fetch) return;
+  fetch(GC + "/counter/TOTAL.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var n = d && d.count ? parseInt(String(d.count).replace(/\D/g, ""), 10) : 0;
+    if (n < 100) return;                                     // shown from 100 visits on
+    box.querySelector("b").textContent = n.toLocaleString("en-US");
+    box.hidden = false;
+  }).catch(function () {});
+})();
 </script>
+<script data-goatcounter="https://wuji-quartet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
