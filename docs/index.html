@@ -912,7 +912,12 @@
     round++; heard = "";
     function set(e) { mv.forEach(function (q) { for (var d = 0; d < 2; d++) { q.p.mu[d] = q.a[d] + (q.b[d] - q.a[d]) * e; q.p.sd[d] = q.as[d] + (q.bs[d] - q.as[d]) * e; } }); }
     function finish() { set(1); stage = 3; draw(); say(); if (next) next(); }
-    if (still) { stage = 2; finish(); return; }
+    if (still) {                                     // less motion: the same three steps, the finger jumps instead of gliding
+      stage = 1; draw();
+      later(function () { stage = 2; draw(); }, 700);
+      later(finish, 1400);
+      return;
+    }
     stage = 1; draw();
     later(function () { stage = 2; draw(); }, 380);
     later(function () {
@@ -1087,8 +1092,8 @@
     var left = a === "six" ? 6 : 1;
     (function go() {
       left--;
-      oneRound(left > 0 ? function () { later(go, still ? 0 : 250); }
-                        : function () { if (a === "six") later(hear, still ? 0 : 350); else { busy = false; setBusy(); } });
+      oneRound(left > 0 ? function () { later(go, still ? 500 : 250); }
+                        : function () { if (a === "six") later(hear, 350); else { busy = false; setBusy(); } });
     })();
   });
   function mm(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / s - (half + 0.5) * KW, YMAX - (e.clientY - r.top - TOP) / s]; }
