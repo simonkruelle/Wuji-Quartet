@@ -311,6 +311,7 @@ Not built yet.
 | **[Edelweiss Innovation & Intelligence Institute (EIII)](https://www.eiii-ch.com/)** | the hardware support that made this project possible, and the hackathon weekend at the Leukerbad Robotics Carnival '26 |
 | **[WUJI](https://wuji.tech/)** | their support; every note is played by two Wuji Hand 2 |
 | **[RobCo](https://www.rob.co/)** | their support; a RobCo robot arm moved the hand along the keyboard in our first test with a moving wrist |
+| **[D-Robotics](https://en.d-robotics.cc/rdkx5)** | their support; their RDK X5 board runs our code and drives the hands |
 
 ---
 
