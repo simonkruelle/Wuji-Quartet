@@ -299,7 +299,7 @@ Not built yet.
 |---|---|
 | **Sima** · [@simasmadi](https://github.com/simasmadi) · [LinkedIn](https://www.linkedin.com/in/sima-smadi/) | team management, pitch deck, strategy, presentation |
 | **Sebas** · [@sebastianserna30](https://github.com/sebastianserna30) · [LinkedIn](https://www.linkedin.com/in/sebastian-serna/) | RobCo robot arms, webcam teleoperation, idea for Teach mode |
-| **Simon** · [@simonkruelle](https://github.com/simonkruelle) · [LinkedIn](https://www.linkedin.com/in/simon-kr%C3%BClle-331a1a272/) | idea, code and website |
+| **Simon** · [@simonkruelle](https://github.com/simonkruelle) · [LinkedIn](https://www.linkedin.com/in/simonkruelle/) | idea, code and website |
 | **Henry** · [@henryhehl](https://github.com/henryhehl) · [LinkedIn](https://www.linkedin.com/in/henry-hehl/) | team management, robot arms, pitch deck |
 
 ### Acknowledgements
